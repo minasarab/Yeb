@@ -3,26 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SARAB · Developer &amp; Digital Creator</title>
-<meta name="description" content="SARAB builds Telegram bots, websites and small tools that solve everyday problems. Selected work, official Telegram links and contact.">
+<title>Dev SARAB</title>
 <meta name="theme-color" content="#06080C">
 <meta name="color-scheme" content="dark light">
 <meta name="author" content="SARAB">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SARAB · Developer &amp; Digital Creator">
-<meta property="og:description" content="Telegram bots, websites and small tools, built by SARAB.">
+<meta property="og:title" content="Dev SARAB">
 <meta property="og:url" content="https://yeb-production.up.railway.app/">
 <meta property="og:site_name" content="SARAB">
 <meta property="og:image" content="https://yeb-production.up.railway.app/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SARAB">
+<meta property="og:image:alt" content="Dev SARAB">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SARAB · Developer &amp; Digital Creator">
-<meta name="twitter:description" content="Telegram bots, modern websites and practical software by SARAB.">
+<meta name="twitter:title" content="Dev SARAB">
 <meta name="twitter:image" content="https://yeb-production.up.railway.app/og.jpg">
-<meta name="twitter:image:alt" content="SARAB">
+<meta name="twitter:image:alt" content="Dev SARAB">
 <style>
 :root{
   --ink:#06080C; --ink-2:#0A0E14; --paper:#F5F6F8; --paper-2:#FFFFFF;
@@ -324,7 +321,7 @@ body{font-size:16.5px;line-height:1.62}
 .contact p{color:color-mix(in srgb,var(--bg) 72%,transparent)}
 .contact .mono{color:color-mix(in srgb,var(--bg) 62%,transparent)}
 .contact .btn--solid{background:var(--bg);color:var(--fg)}
-.contact .btn--ghost{border-color:rgba(255,255,255,.35);color:var(--bg)}
+.contact .btn--ghost{border-color:color-mix(in srgb,var(--bg) 42%,transparent);color:var(--bg)}
 .contact .btn--ghost:hover{background:var(--bg);color:var(--fg);border-color:var(--bg)}
 .contact__list{border-top:1px solid rgba(255,255,255,.22)}
 .contact__list a{color:var(--bg);border-bottom:1px solid rgba(255,255,255,.16)}
@@ -462,6 +459,10 @@ body,.mono,#bootLine,#bootHint,.mark,.bar__nav a,.talk,.chip,.btn,.row__type,.ch
 .hero__cap{letter-spacing:.12em}
 .sec__idx{letter-spacing:.1em}
 @media (max-width:520px){.btn{font-size:.74rem;letter-spacing:.04em;padding:16px 16px}.chip{font-size:.72rem;padding:7px 12px}.talk{font-size:.7rem;padding:10px 13px}}
+/* contact boxes: no arrow, label bold and centred so it fills the box */
+.cta-pair .btn{justify-content:center;text-align:center;gap:0;font-weight:700;letter-spacing:.06em}
+.cta-pair .btn::after{content:none;display:none}
+.cta-pair .btn:hover::after{transform:none}
 </style>
 <script>
 /* entrance bootstrap: starts before the body is parsed, so nothing later can keep it stuck */
