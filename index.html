@@ -348,6 +348,44 @@ html[lang="ar"] #loader .stage .l-ar{display:inline}
 }
 
 section[id],.stmt{scroll-margin-top:84px}
+
+/* ================= bold layer: progress, grain, big numbers, motion ================= */
+html{scroll-behavior:smooth}
+::selection{background:var(--accent);color:#fff}
+#prog{position:fixed;top:0;inset-inline:0;height:2px;z-index:210;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;will-change:transform;pointer-events:none}
+html[dir="rtl"] #prog{transform-origin:100% 50%}
+body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");background-size:140px 140px}
+/* oversized index numbers */
+.sec__head{grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:clamp(14px,2.4vw,28px)}
+.sec__idx{font-family:var(--display);font-weight:700;font-size:clamp(2.4rem,5.2vw,4.4rem);line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.2px var(--fg);opacity:.5}
+.sec__head .sec__sub{grid-column:2}
+/* button arrows */
+.btn::after{content:"→";display:inline-block;margin-inline-start:8px;transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+.btn:hover::after{transform:translateX(5px)}
+html[dir="rtl"] .btn::after{content:"←"}
+html[dir="rtl"] .btn:hover::after{transform:translateX(-5px)}
+/* masked reveal on enter */
+body:not(.entered) .hero h1,body:not(.entered) .hero__lead,body:not(.entered) .hero__cta,body:not(.entered) .hero__meta,body:not(.entered) .hero__eyebrow,body:not(.entered) .hero__figure{opacity:0}
+body.entered .hero h1{animation:maskUp 1s cubic-bezier(.16,.84,.24,1) both}
+body.entered .hero__eyebrow{animation:fadeUp .7s .05s both}
+body.entered .hero__lead{animation:fadeUp .8s .22s both}
+body.entered .hero__cta{animation:fadeUp .8s .34s both}
+body.entered .hero__meta{animation:fadeUp .8s .46s both}
+body.entered .hero__figure{animation:fadeUp 1s .2s both}
+@keyframes maskUp{from{clip-path:inset(0 0 104% 0);transform:translateY(.1em)}to{clip-path:inset(0 0 -4% 0);transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* strip direction + speed contrast */
+.strip__row{animation-duration:38s}
+/* rows: number slides in on hover */
+.row__arrow{transition:transform .3s cubic-bezier(.2,.7,.2,1),color .3s}
+.row:hover .row__arrow{transform:translateX(6px)}
+html[dir="rtl"] .row:hover .row__arrow{transform:translateX(-6px)}
+@media (prefers-reduced-motion:reduce){
+  body:not(.entered) .hero h1,body:not(.entered) .hero__lead,body:not(.entered) .hero__cta,body:not(.entered) .hero__meta,body:not(.entered) .hero__eyebrow,body:not(.entered) .hero__figure{opacity:1}
+  body.entered .hero h1,body.entered .hero__eyebrow,body.entered .hero__lead,body.entered .hero__cta,body.entered .hero__meta,body.entered .hero__figure{animation:none}
+  html{scroll-behavior:auto}
+}
+
 </style>
 </head>
 <body>
@@ -364,6 +402,8 @@ section[id],.stmt{scroll-margin-top:84px}
 
 <audio id="song" src="song.m4a" loop preload="none"></audio>
 
+
+<div id="prog" aria-hidden="true"></div>
 
 <header class="bar" id="bar">
   <div class="bar__in">
@@ -712,6 +752,17 @@ applyTheme(store.get('sarab-theme', 'light'));
 applyLang();
 $('#year').textContent = new Date().getFullYear();
 
+/* ---------- progress ---------- */
+var prog = document.getElementById('prog');
+function onScroll(){
+  var h = document.documentElement.scrollHeight - innerHeight;
+  var v = h > 0 ? Math.min(1, Math.max(0, scrollY / h)) : 0;
+  if (prog) prog.style.transform = 'scaleX(' + v + ')';
+}
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', onScroll);
+onScroll();
+
 /* ---------- bar + menu ---------- */
 var bar = $('#bar');
 addEventListener('scroll', function(){ bar.classList.toggle('stuck', scrollY > 24); }, { passive: true });
@@ -735,7 +786,7 @@ if ('IntersectionObserver' in window) {
   var l = document.getElementById('loader'); if(!l) return;
   var hint = document.getElementById('bootHint');
   var gone = false, tm = null;
-  function hide(){ if(gone) return; gone = true; clearTimeout(tm); l.classList.add('done'); setTimeout(function(){ l.remove(); }, 1000); }
+  function hide(){ if(gone) return; gone = true; clearTimeout(tm); document.body.classList.add('entered'); l.classList.add('done'); setTimeout(function(){ l.remove(); }, 1000); }
   tm = setTimeout(function(){ if(hint) hint.classList.add('show'); }, 1300);
   var cap = setTimeout(hide, 4600);
   ['pointerdown','keydown','wheel','touchstart','scroll'].forEach(function(e){
@@ -761,7 +812,7 @@ if ('IntersectionObserver' in window) {
     btn.setAttribute('aria-pressed', a.muted ? 'true' : 'false');
   });
   var eb = document.getElementById('enterBtn');
-  if (eb) eb.addEventListener('click', function(e){ e.preventDefault(); start(); var l = document.getElementById('loader'); if (l) { l.classList.add('done'); setTimeout(function(){ l.remove(); }, 1000); } });
+  if (eb) eb.addEventListener('click', function(e){ e.preventDefault(); start(); document.body.classList.add('entered'); var l = document.getElementById('loader'); if (l) { l.classList.add('done'); setTimeout(function(){ l.remove(); }, 1000); } });
   var kick = function(){ removeEventListener('pointerdown', kick, true); removeEventListener('keydown', kick, true); start(); };
   addEventListener('pointerdown', kick, true);
   addEventListener('keydown', kick, true);
