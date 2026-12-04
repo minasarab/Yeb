@@ -324,7 +324,7 @@ body{font-size:16.5px;line-height:1.62}
 /* entrance 2 */
 #loader .pane{background:var(--bg)}
 #loader .pane.t,#loader .pane.b{box-shadow:none}
-#loader .stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,4vw,34px);padding:32px}
+#loader .stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:32px 24px calc(72px + env(safe-area-inset-bottom))}
 .ent__meta{color:var(--fg-2);letter-spacing:.22em}
 .ent__big{display:grid;gap:.06em;font-weight:700;font-size:clamp(2.1rem,7.4vw,4.8rem);line-height:.98;letter-spacing:-.045em;text-align:center}
 .ent__big span{display:block;opacity:0;transform:translateY(.5em);animation:entIn .9s cubic-bezier(.2,.7,.2,1) forwards}
@@ -387,7 +387,10 @@ html[dir="rtl"] .row:hover .row__arrow{transform:translateX(-6px)}
 }
 
 
+.ent__core{display:flex;flex-direction:column;align-items:center;gap:clamp(20px,3vw,30px)}
 .ent__big span{direction:ltr;unicode-bidi:isolate}
+.ent__meta{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));text-align:center;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--fg-2);padding:0 20px}
+.ent__hint{margin-top:clamp(20px,4vw,34px)}
 .ent__mark{display:flex;gap:.02em;font-weight:800;font-size:clamp(3.4rem,15vw,8.6rem);line-height:.86;letter-spacing:-.03em;color:var(--fg);direction:ltr;unicode-bidi:isolate}
 .ent__mark span{display:inline-block;opacity:0;transform:translateY(.32em);animation:entMark .7s cubic-bezier(.2,.7,.2,1) forwards}
 .ent__mark span:nth-child(1){animation-delay:.04s}
@@ -437,10 +440,12 @@ html[dir="rtl"] .row:hover .row__arrow{transform:translateX(-6px)}
 <div id="loader" aria-hidden="true">
   <div class="pane t"></div><div class="pane b"></div>
   <button type="button" id="enterBtn" class="stage" tabindex="-1">
-    <span class="ent__mark" aria-label="SARAB"><span>S</span><span>A</span><span>R</span><span>A</span><span>B</span></span>
-    <span class="ent__meta mono">SARAB / Bots · Websites · Automation</span>
-    <span class="ent__big"><span>Telegram bots.</span><span>Websites.</span><span>Automation.</span></span>
+    <span class="ent__core">
+      <span class="ent__mark" aria-label="SARAB"><span>S</span><span>A</span><span>R</span><span>A</span><span>B</span></span>
+      <span class="ent__big"><span>Telegram bots.</span><span>Websites.</span><span>Automation.</span></span>
+    </span>
     <span id="bootHint" class="ent__hint mono"><span class="l-en">Tap anywhere to enter</span><span class="l-ar">اضغط في أي مكان للدخول</span></span>
+    <span class="ent__meta mono">SARAB / Bots · Websites · Automation</span>
   </button>
 </div>
 
