@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SARAB — Developer &amp; Digital Creator</title>
-<meta name="description" content="SARAB builds Telegram bots, modern websites and practical software. Selected work, official Telegram services and contact.">
+<title>SARAB · Developer &amp; Digital Creator</title>
+<meta name="description" content="SARAB builds Telegram bots, websites and small tools that solve everyday problems. Selected work, official Telegram links and contact.">
 <meta name="theme-color" content="#06080C">
 <meta name="color-scheme" content="dark light">
 <meta name="author" content="SARAB">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SARAB — Developer &amp; Digital Creator">
-<meta property="og:description" content="Telegram bots, modern websites and practical software by SARAB.">
+<meta property="og:title" content="SARAB · Developer &amp; Digital Creator">
+<meta property="og:description" content="Telegram bots, websites and small tools, built by SARAB.">
 <meta property="og:url" content="https://yeb-production.up.railway.app/">
 <meta property="og:site_name" content="SARAB">
 <meta property="og:image" content="https://yeb-production.up.railway.app/og.jpg">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SARAB">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SARAB — Developer &amp; Digital Creator">
+<meta name="twitter:title" content="SARAB · Developer &amp; Digital Creator">
 <meta name="twitter:description" content="Telegram bots, modern websites and practical software by SARAB.">
 <meta name="twitter:image" content="https://yeb-production.up.railway.app/og.jpg">
 <meta name="twitter:image:alt" content="SARAB">
@@ -127,6 +127,19 @@ section{scroll-margin-top:80px}
 .sec__sub{grid-column:2;color:var(--fg-2);margin:-6px 0 0;max-width:52ch}
 
 /* work */
+.stmt{padding-top:clamp(46px,7vw,86px)}
+.stmt__in{display:grid;grid-template-columns:180px minmax(0,1fr);gap:clamp(18px,4vw,56px);align-items:start}
+.stmt__text{font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,2.5vw,1.95rem);line-height:1.35;margin:0;max-width:32ch;text-wrap:pretty}
+.svc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}
+.svc li{border-top:1px solid var(--line-2);padding:24px 0 26px;display:grid;gap:9px}
+.svc h3{font-family:var(--display);font-weight:400;font-size:clamp(1.25rem,2.2vw,1.7rem);margin:0;line-height:1.15}
+.svc p{color:var(--fg-2);margin:0;max-width:42ch}
+.svc__s{color:var(--fg-2);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+.proc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,34px)}
+.proc li{border-top:1px solid var(--line-2);padding-top:18px}
+.proc__n{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;color:var(--fg-2)}
+.proc h3{font-family:var(--display);font-weight:400;font-size:clamp(1.1rem,1.8vw,1.45rem);margin:12px 0 8px;line-height:1.15}
+.proc p{color:var(--fg-2);font-size:.9rem;margin:0;max-width:30ch}
 .work__grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,54px);align-items:start}
 .work__shot{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 .chrome{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--surface) 88%,var(--fg) 12%)}
@@ -178,7 +191,7 @@ section{scroll-margin-top:80px}
 /* song toggle */
 .mute{width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg-2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:color .25s,border-color .25s}
 .mute:hover{color:var(--fg);border-color:var(--fg-2)}
-.mute.on{color:var(--accent);border-color:rgba(99,230,196,.5)}
+.mute.on{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
 .mute svg{width:18px;height:18px}
 .mute .m-x{display:none}
 .mute.muted .m-x{display:block}
@@ -193,6 +206,9 @@ section{scroll-margin-top:80px}
   .hero__figure{justify-self:start;max-width:300px}
   .talk{display:none}
   .work__grid{grid-template-columns:1fr}
+  .stmt__in{grid-template-columns:1fr;gap:12px}
+  .svc{grid-template-columns:1fr}
+  .proc{grid-template-columns:1fr 1fr}
   .contact__in{grid-template-columns:1fr;align-items:start}
   .bar__nav{display:none}
   .burger{display:inline-flex}
@@ -217,6 +233,121 @@ section{scroll-margin-top:80px}
 .sheet.open{opacity:1;visibility:visible}
 .sheet a{font-family:var(--display);font-size:1.9rem}
 .sheet__close{position:absolute;top:20px;inset-inline-end:20px;border:1px solid var(--line);background:none;border-radius:999px;width:40px;height:40px;cursor:pointer}
+
+/* ================= DIRECTION 2: paper & ink studio ================= */
+:root{
+  --paper:#F3F0E9; --paper-2:#FAF8F3; --ink:#121110;
+  --bg:var(--paper); --surface:var(--paper-2); --fg:#121110; --fg-2:#6B665C;
+  --line:rgba(18,17,16,.18); --line-2:rgba(18,17,16,.10);
+  --accent:#E4502A; --accent-2:#E4502A;
+  --display:ui-sans-serif,system-ui,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --ui:ui-sans-serif,system-ui,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --pad:clamp(20px,4.4vw,64px); --maxw:1280px;
+}
+html[data-theme="light"]{--bg:var(--paper);--surface:var(--paper-2);--fg:#121110;--fg-2:#6B665C;--line:rgba(18,17,16,.18);--line-2:rgba(18,17,16,.10);--accent:#E4502A;--accent-2:#E4502A}
+html[data-theme="dark"]{
+  --bg:#0F0E0D; --surface:#161513; --fg:#F3F0E9; --fg-2:#A8A196;
+  --line:rgba(243,240,233,.18); --line-2:rgba(243,240,233,.09);
+  --accent:#FF6A3D; --accent-2:#FF6A3D;
+}
+body{font-size:16.5px;line-height:1.62}
+.mono{letter-spacing:.18em;font-size:.68rem}
+/* square everything */
+.btn,.talk,.chip,.burger,.mute,.work__shot,.chrome,.row__type,.hero__figure img,.contact__list a,.sec__head{border-radius:0}
+.hero h1,.sec__title,.work__body h3,.row__name,.stmt__text,.svc h3,.proc h3,.contact h2,.sheet a{font-weight:700;letter-spacing:-.035em}
+.hero h1{font-size:clamp(2.5rem,6.2vw,5.2rem);line-height:.98}
+/* bar */
+.bar{border-bottom:1px solid var(--line-2)}
+.bar.stuck{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom-color:var(--line)}
+.mark{letter-spacing:.34em;font-weight:700}
+.bar__nav a{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase}
+.talk{border-radius:0;background:var(--fg);color:var(--bg);font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;padding:10px 14px;font-weight:500}
+.chip,.burger,.mute{border-radius:0;border:1px solid var(--line)}
+/* hero */
+.hero__bg{display:none}
+.hero{padding:112px 0 56px}
+.hero__lead{font-size:1.05rem;max-width:40ch}
+.hero__figure img{border:1px solid var(--fg)}
+.hero__cap{color:var(--fg-2)}
+.btn{border-radius:0;padding:15px 22px;font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+.btn--solid{background:var(--fg);color:var(--bg);background-image:none}
+.btn--solid:hover{transform:none;opacity:.86}
+.btn--ghost{border:1px solid var(--fg);color:var(--fg)}
+.btn--ghost:hover{border-color:var(--fg);background:var(--fg);color:var(--bg)}
+/* strip = ink band */
+.strip{background:var(--fg);color:var(--bg);border:0;padding:14px 0}
+.strip span{color:var(--bg);font-family:var(--mono);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase}
+/* sections */
+.sec{padding-top:clamp(56px,8vw,104px)}
+.sec__idx{color:var(--accent);font-weight:500}
+.sec__title{font-size:clamp(1.7rem,3.2vw,2.5rem)}
+.sec__head{border-bottom:1px solid var(--fg)}
+.sec__sub{color:var(--fg-2)}
+.stmt__text{font-size:clamp(1.55rem,3.4vw,2.7rem);line-height:1.12;max-width:26ch}
+.stmt__in .mono{color:var(--accent)}
+/* work */
+.work__shot{border:1px solid var(--fg)}
+.chrome{background:var(--fg);border-bottom:0}
+.chrome__dots i{background:rgba(255,255,255,.35)}
+.chrome__url{color:var(--bg)}
+.meta th{color:var(--fg-2)}
+.meta tr{border-color:var(--line-2)}
+.chips b{border-radius:0;border-color:var(--line);color:var(--fg-2)}
+/* rows invert on hover */
+.row{border-bottom:1px solid var(--line)}
+.row:hover{background:var(--fg);padding-inline:16px}
+.row:hover .row__n,.row:hover .row__name,.row:hover .row__desc,.row:hover .row__arrow{color:var(--bg)}
+.row:hover .row__type{color:var(--bg);border-color:rgba(255,255,255,.35)}
+.row__name{font-size:clamp(1.15rem,2vw,1.5rem)}
+.row__type{border-radius:0;border-color:var(--line);font-size:.62rem}
+/* services */
+.svc li{border-top:1px solid var(--line)}
+.svc h3{font-size:clamp(1.3rem,2.3vw,1.8rem)}
+.svc__s{color:var(--accent);letter-spacing:.14em}
+/* process */
+.proc li{border-top:1px solid var(--line)}
+.proc__n{color:var(--accent)}
+/* contact = ink block */
+.contact{background:var(--fg);color:var(--bg);border-top:0;padding-bottom:clamp(56px,8vw,96px)}
+.contact h2{color:var(--bg)}
+.contact p{color:color-mix(in srgb,var(--bg) 72%,transparent)}
+.contact .mono{color:color-mix(in srgb,var(--bg) 62%,transparent)}
+.contact .btn--solid{background:var(--bg);color:var(--fg)}
+.contact .btn--ghost{border-color:rgba(255,255,255,.35);color:var(--bg)}
+.contact .btn--ghost:hover{background:var(--bg);color:var(--fg);border-color:var(--bg)}
+.contact__list{border-top:1px solid rgba(255,255,255,.22)}
+.contact__list a{color:var(--bg);border-bottom:1px solid rgba(255,255,255,.16)}
+.contact__list a:hover{color:var(--accent);padding-inline:8px 2px}
+.contact__list .mono{color:color-mix(in srgb,var(--bg) 60%,transparent)}
+/* footer */
+.foot{border-top:1px solid var(--line-2)}
+/* entrance 2 */
+#loader .pane{background:var(--bg)}
+#loader .pane.t,#loader .pane.b{box-shadow:none}
+#loader .stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,4vw,34px);padding:32px}
+.ent__meta{color:var(--fg-2);letter-spacing:.22em}
+.ent__big{display:grid;gap:.06em;font-weight:700;font-size:clamp(2.1rem,7.4vw,4.8rem);line-height:.98;letter-spacing:-.045em;text-align:center}
+.ent__big span{display:block;opacity:0;transform:translateY(.5em);animation:entIn .9s cubic-bezier(.2,.7,.2,1) forwards}
+.ent__big span:nth-child(1){animation-delay:.12s}
+.ent__big span:nth-child(2){animation-delay:.26s}
+.ent__big span:nth-child(3){animation-delay:.4s}
+.ent__big span:nth-child(3){color:var(--accent)}
+@keyframes entIn{to{opacity:1;transform:none}}
+.ent__hint{opacity:0;transition:opacity .6s ease;letter-spacing:.2em;color:var(--fg-2);border-bottom:1px solid var(--accent);padding-bottom:6px}
+.ent__hint.show{opacity:1}
+#loader .stage .l-ar{display:none}
+html[lang="ar"] #loader .stage .l-en{display:none}
+html[lang="ar"] #loader .stage .l-ar{display:inline}
+@media (max-width:560px){
+  .ent__meta{font-size:.56rem;letter-spacing:.12em}
+  .ent__big{font-size:clamp(1.9rem,9vw,3rem)}
+}
+@media (max-width:900px){
+  .hero{padding:96px 0 44px}
+  .row:hover{padding-inline:10px}
+}
+
+section[id],.stmt{scroll-margin-top:84px}
 </style>
 </head>
 <body>
@@ -225,8 +356,9 @@ section{scroll-margin-top:80px}
 <div id="loader" aria-hidden="true">
   <div class="pane t"></div><div class="pane b"></div>
   <button type="button" id="enterBtn" class="stage" tabindex="-1">
-    <span id="bootLine"></span>
-    <span id="bootHint"><span class="l-en">tap to enter</span><span class="l-ar">اضغط للدخول</span></span>
+    <span class="ent__meta mono">SARAB / Bots · Websites · Automation</span>
+    <span class="ent__big"><span>Telegram bots.</span><span>Websites.</span><span>Automation.</span></span>
+    <span id="bootHint" class="ent__hint mono"><span class="l-en">Tap anywhere to enter</span><span class="l-ar">اضغط في أي مكان للدخول</span></span>
   </button>
 </div>
 
@@ -238,7 +370,7 @@ section{scroll-margin-top:80px}
     <a href="#home" class="mark" aria-label="SARAB">SARAB</a>
     <nav class="bar__nav" aria-label="Primary">
       <a href="#work" data-i18n="nav.projects">Projects</a>
-      <a href="#telegram" data-i18n="nav.services">Services</a>
+      <a href="#services" data-i18n="nav.services">Services</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
     <div class="bar__tools">
@@ -254,7 +386,7 @@ section{scroll-margin-top:80px}
 <div class="sheet" id="sheet" aria-hidden="true">
   <button class="sheet__close" id="sheetClose" type="button" aria-label="Close">✕</button>
   <a href="#work" data-i18n="nav.projects">Projects</a>
-  <a href="#telegram" data-i18n="nav.services">Services</a>
+  <a href="#services" data-i18n="nav.services">Services</a>
   <a href="#contact" data-i18n="nav.contact">Contact</a>
 </div>
 
@@ -289,6 +421,13 @@ section{scroll-margin-top:80px}
 
   <div class="strip" aria-hidden="true"><div class="strip__row" id="strip"></div></div>
 
+  <section class="stmt" id="about">
+    <div class="wrap stmt__in">
+      <span class="mono" data-i18n="stmt.label">Approach</span>
+      <p class="stmt__text" data-i18n="stmt.text">Every project starts with a real problem. I keep the build small, the interface clear, and the result something you can actually use.</p>
+    </div>
+  </section>
+
   <section class="sec" id="work">
     <div class="wrap">
       <div class="sec__head">
@@ -307,14 +446,46 @@ section{scroll-margin-top:80px}
     </div>
   </section>
 
-  <section class="sec" id="telegram">
+  <section class="sec" id="services">
     <div class="wrap">
       <div class="sec__head">
         <span class="sec__idx">02</span>
+        <h2 class="sec__title" data-i18n="svc.title">What I Do</h2>
+        <p class="sec__sub" data-i18n="svc.sub">Bots, websites, and the plumbing that keeps them running.</p>
+      </div>
+      <ul class="svc">
+        <li><h3 data-i18n="svc1t">Telegram bots</h3><p data-i18n="svc1d">Bots for tools, moderation, publishing and user services.</p><span class="svc__s mono" data-i18n="svc1s">Python · JavaScript</span></li>
+        <li><h3 data-i18n="svc2t">WhatsApp bots</h3><p data-i18n="svc2d">Automated replies and message workflows on WhatsApp.</p><span class="svc__s mono" data-i18n="svc2s">Python · JavaScript</span></li>
+        <li><h3 data-i18n="svc3t">Websites</h3><p data-i18n="svc3d">Clean, responsive sites that load fast and read well.</p><span class="svc__s mono" data-i18n="svc3s">HTML · CSS · JavaScript</span></li>
+        <li><h3 data-i18n="svc4t">Bot hosting &amp; automation</h3><p data-i18n="svc4d">Running, hosting and maintaining bots after they go live.</p><span class="svc__s mono" data-i18n="svc4s">Hosting · Automation</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="telegram">
+    <div class="wrap">
+      <div class="sec__head">
+        <span class="sec__idx">03</span>
         <h2 class="sec__title" data-i18n="tg.title">Official Telegram Services</h2>
         <p class="sec__sub" data-i18n="tg.sub">Every official SARAB account, channel, chat and bot in one place.</p>
       </div>
       <div class="rows" id="rows"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="process">
+    <div class="wrap">
+      <div class="sec__head">
+        <span class="sec__idx">04</span>
+        <h2 class="sec__title" data-i18n="proc.title">How I Work</h2>
+        <p class="sec__sub" data-i18n="proc.sub">Four steps, no guesswork.</p>
+      </div>
+      <ol class="proc">
+        <li><span class="proc__n">01</span><h3 data-i18n="pr1t">Discover</h3><p data-i18n="pr1d">What you need, and what it has to do.</p></li>
+        <li><span class="proc__n">02</span><h3 data-i18n="pr2t">Plan</h3><p data-i18n="pr2d">The simplest stack that does the job.</p></li>
+        <li><span class="proc__n">03</span><h3 data-i18n="pr3t">Build</h3><p data-i18n="pr3d">Built, tested, refined.</p></li>
+        <li><span class="proc__n">04</span><h3 data-i18n="pr4t">Deliver</h3><p data-i18n="pr4d">Live, with room to improve.</p></li>
+      </ol>
     </div>
   </section>
 
@@ -350,11 +521,11 @@ section{scroll-margin-top:80px}
     </div>
     <nav class="foot__nav" aria-label="Footer">
       <a href="#work" data-i18n="nav.projects">Projects</a>
-      <a href="#telegram" data-i18n="nav.services">Services</a>
+      <a href="#services" data-i18n="nav.services">Services</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
     <div class="foot__end">
-      <span class="mono">© <span id="year">2026</span> SARAB — <span data-i18n="footer.rights">All rights reserved.</span></span>
+      <span class="mono">© <span id="year">2026</span> SARAB · <span data-i18n="footer.rights">All rights reserved.</span></span>
       <a class="mono" href="#home" data-i18n="footer.top">Back to Top</a>
     </div>
   </div>
@@ -381,7 +552,7 @@ const I18N = {
  en:{
   skip:'Skip to content','nav.home':'Home','nav.about':'About','nav.skills':'Skills','nav.projects':'Projects','nav.services':'Services','nav.contact':'Contact','nav.talk':"Let's Talk",
   'hero.status':'Available for new projects','hero.hello':"HELLO, I'M SARAB",'hero.title':'I Turn Ideas Into Digital Experiences.',
-  'hero.lead':'Developer focused on building useful Telegram bots, modern websites, and practical software solutions.','hero.cta1':'Explore My Work','hero.cta2':'Contact Me',
+  'hero.lead':'I build Telegram and WhatsApp bots, websites, and small tools that solve everyday problems. Clean, quick, made to be used.','hero.cta1':'Explore My Work','hero.cta2':'Contact Me',
   'hero.loc':'Based in Egypt','hero.world':'Working Worldwide','hero.role':'Developer & Digital Creator',
   'about.title':'A Little About My Approach.','about.desc':"I'm a developer who enjoys transforming ideas into functional digital products. I focus on practical solutions, clean code, thoughtful interfaces, and continuously improving my development skills.",
   'about.intro':['Introduction','I build Telegram bots, websites and small software tools that solve real, everyday problems.'],
@@ -390,11 +561,11 @@ const I18N = {
   'about.learn':['Creativity & learning','I keep learning new tools and look for simple, creative ways to make products better.'],
   'skills.title':'Technical Skills','skills.sub':'The tools I use to build and ship.',
   'sk.prog':'Programming','sk.web':'Web Development','sk.bot':'Bot Development','sk.tools':'Tools',
-  'projects.title':'Featured Projects','projects.sub':"Bots and web projects I've built.",
+  'projects.title':'Featured Projects','projects.sub':"Bots and web work I've built myself.",
   'p.scan':['SARAB SCAN','A Telegram-based website and URL analysis project designed to help users understand website information and identify potential security risks.','Available on Telegram'],
   'p.anime':['ANIME AI','An AI-powered Telegram bot concept designed to transform submitted images into anime-inspired artwork.','Concept'],
   'p.tia':['TIA BOT','A Telegram group management and moderation bot with member protection, administrative tools, and configurable group settings.','Public link coming soon'],
-  'p.site':['DEV SARAB PORTFOLIO','The official personal developer portfolio showcasing projects, development skills, services, and digital products.','You are here'],
+  'p.site':['DEV SARAB PORTFOLIO','The official personal portfolio: projects, services and digital products in one place.','You are here'],
   'btn.bot':'Open Bot','btn.demo':'Live Demo','btn.source':'Source Code',
   'services.title':'Services','services.sub':'What I can build for you.',
   's.bot':['Telegram Bot Development','Custom bots for tools, moderation, automation and user services.'],
@@ -406,25 +577,33 @@ const I18N = {
   'process.title':'Development Process',
   'pr':[['Discover','Understand the requirements and project goals.'],['Plan','Choose the appropriate architecture and technologies.'],['Develop','Build, test, and refine the solution.'],['Deliver','Deploy the project and provide ongoing improvements.']],
   'gh.title':'GitHub & Coding','gh.desc':"My GitHub profile has no public repositories yet. Public code and open-source work will be published there as it's ready.",'gh.btn':'Visit GitHub Profile',
-  'tg.title':'Official Telegram Services','tg.sub':'Every official SARAB account, channel, chat and bot in one place.','tg.open':'Open Telegram',
+  'tg.title':'Official Telegram Services','tg.sub':'All official SARAB accounts, channels and bots, in one list.','tg.open':'Open Telegram',
   'type.person':'Personal account','type.channel':'Channel','type.chat':'Chat','type.bot':'Bot',
-  't.personal':['Personal Telegram','Official personal Telegram contact.'],
-  't.channel':['Official SARAB Channel','Official SARAB channel.'],
-  't.scan':['SARAB SCAN','Telegram bot for website and link analysis.'],
+  't.personal':['Personal Telegram','Direct line to me.'],
+  't.channel':['Official SARAB Channel','The official channel.'],
+  't.scan':['SARAB SCAN','Website and link analysis on Telegram.'],
   't.apex':['APEX TEAM','Telegram tools and services bot.'],
-  't.chat':['SARAB Chat','Official Telegram chat destination.'],
+  't.chat':['SARAB Chat','The official chat.'],
   't.tools':['Services & Tools','Telegram services and tools.'],
   't.publish':['Automatic Publishing','Automatic publishing bot.'],
-  't.anime':['Image to Anime','Telegram bot for transforming images into anime-inspired artwork.'],
-  'contact.title':"LET'S BUILD SOMETHING WORTH SHARING.",'contact.sub':'The fastest way to reach me is on Telegram.','contact.cta1':'Contact SARAB on Telegram','contact.cta2':'Join the Official Channel','contact.eyebrow':'Get in touch','projects.eyebrow':'Selected work','tg.eyebrow':'Find me on Telegram',
+  't.anime':['Image to Anime','Turns a photo into anime-style art.'],
+  'contact.title':"LET'S BUILD SOMETHING WORTH SHARING.",'contact.sub':'Tell me what you want to build. Telegram is the fastest way to reach me.','contact.cta1':'Message me on Telegram','contact.cta2':'Join the Official Channel','contact.eyebrow':'Get in touch','projects.eyebrow':'Selected work','tg.eyebrow':'Find me on Telegram',
   'contact.l1':'Personal Telegram','contact.l2':'Official channel','contact.l3':'Telegram chat',
+  'stmt.label':'Approach','stmt.text':'Every project starts with a real problem. I keep the build small, the interface clear, and the result something you can actually use.',
+  'svc.title':'What I Do','svc.sub':'Bots, websites, and the plumbing that keeps them running.',
+  'svc1t':'Telegram bots','svc1d':'Bots for tools, moderation, publishing and user services.','svc1s':'Python · JavaScript',
+  'svc2t':'WhatsApp bots','svc2d':'Automated replies and message workflows on WhatsApp.','svc2s':'Python · JavaScript',
+  'svc3t':'Websites','svc3d':'Clean, responsive sites that load fast and read well.','svc3s':'HTML · CSS · JavaScript',
+  'svc4t':'Bot hosting & automation','svc4d':'Running, hosting and maintaining bots after they go live.','svc4s':'Hosting · Automation',
+  'proc.title':'How I Work','proc.sub':'Four steps, no guesswork.',
+  'pr1t':'Discover','pr1d':'What you need, and what it has to do.','pr2t':'Plan','pr2d':'The simplest stack that does the job.','pr3t':'Build','pr3d':'Built, tested, refined.','pr4t':'Deliver','pr4d':'Live, with room to improve.',
   'footer.brand':'Code With Purpose. Build With Passion.','footer.channel':'Channel','footer.rights':'All rights reserved.','footer.top':'Back to Top',
   'toast.lang':'Language: English','toast.dark':'Dark theme','toast.light':'Light theme','toast.soon':'This link will be added soon.','langBtn':'AR','langLabel':'Switch language','themeLabel':'Toggle theme','menuLabel':'Menu'
  },
  ar:{
   skip:'انتقل إلى المحتوى','nav.home':'الرئيسية','nav.about':'نبذة','nav.skills':'المهارات','nav.projects':'المشاريع','nav.services':'الخدمات','nav.contact':'تواصل','nav.talk':'لنتحدث',
   'hero.status':'متاح لمشاريع جديدة','hero.hello':'مرحباً، أنا SARAB','hero.title':'أحوّل الأفكار إلى تجارب رقمية.',
-  'hero.lead':'مطوّر يركّز على بناء بوتات تيليجرام مفيدة، ومواقع حديثة، وحلول برمجية عملية.','hero.cta1':'استكشف أعمالي','hero.cta2':'تواصل معي',
+  'hero.lead':'أبني بوتات تيليجرام وواتساب، ومواقع، وأدوات صغيرة تحل مشكلات يومية. بسيطة وسريعة وجاهزة للاستخدام.','hero.cta1':'استكشف أعمالي','hero.cta2':'تواصل معي',
   'hero.loc':'مقيم في مصر','hero.world':'أعمل مع العالم','hero.role':'مطوّر وصانع محتوى رقمي',
   'about.title':'نبذة عن أسلوبي في العمل.','about.desc':'أنا مطوّر أستمتع بتحويل الأفكار إلى منتجات رقمية فعّالة. أركّز على الحلول العملية، والكود النظيف، والواجهات المدروسة، وأواصل تطوير مهاراتي باستمرار.',
   'about.intro':['مقدمة','أبني بوتات تيليجرام ومواقع وأدوات برمجية صغيرة تحل مشكلات حقيقية.'],
@@ -433,11 +612,11 @@ const I18N = {
   'about.learn':['الإبداع والتعلّم','أتعلّم أدوات جديدة باستمرار، وأبحث عن طرق بسيطة وإبداعية لتحسين المنتجات.'],
   'skills.title':'المهارات التقنية','skills.sub':'الأدوات التي أستخدمها للبناء والإطلاق.',
   'sk.prog':'البرمجة','sk.web':'تطوير الويب','sk.bot':'تطوير البوتات','sk.tools':'الأدوات',
-  'projects.title':'أبرز المشاريع','projects.sub':'بوتات ومشاريع ويب قمت ببنائها.',
+  'projects.title':'أبرز المشاريع','projects.sub':'بوتات ومشاريع ويب بنيتها بنفسي.',
   'p.scan':['SARAB SCAN','مشروع على تيليجرام لتحليل المواقع والروابط، يساعد المستخدمين على فهم معلومات الموقع واكتشاف المخاطر الأمنية المحتملة.','متاح على تيليجرام'],
   'p.anime':['ANIME AI','فكرة بوت تيليجرام يعتمد على الذكاء الاصطناعي لتحويل الصور المرسلة إلى فن مستوحى من الأنمي.','فكرة مبدئية'],
   'p.tia':['TIA BOT','بوت لإدارة ومراقبة مجموعات تيليجرام، مع حماية الأعضاء وأدوات إدارية وإعدادات قابلة للتخصيص.','الرابط العام قريباً'],
-  'p.site':['موقع DEV SARAB','الموقع الشخصي الرسمي للمطوّر، يعرض المشاريع والمهارات والخدمات والمنتجات الرقمية.','أنت هنا'],
+  'p.site':['موقع DEV SARAB','الموقع الشخصي الرسمي: المشاريع والخدمات والمنتجات الرقمية في مكان واحد.','أنت هنا'],
   'btn.bot':'افتح البوت','btn.demo':'عرض مباشر','btn.source':'الكود المصدري',
   'services.title':'الخدمات','services.sub':'ما يمكنني بناؤه لك.',
   's.bot':['تطوير بوتات تيليجرام','بوتات مخصصة للأدوات والإشراف والأتمتة وخدمات المستخدمين.'],
@@ -449,18 +628,26 @@ const I18N = {
   'process.title':'مراحل التطوير',
   'pr':[['الاكتشاف','فهم المتطلبات وأهداف المشروع.'],['التخطيط','اختيار البنية والتقنيات المناسبة.'],['التطوير','بناء الحل واختباره وتحسينه.'],['التسليم','نشر المشروع وتقديم تحسينات مستمرة.']],
   'gh.title':'GitHub والبرمجة','gh.desc':'حساب GitHub الخاص بي لا يحتوي على مستودعات عامة حالياً. سأنشر الأكواد والأعمال مفتوحة المصدر هناك عند جاهزيتها.','gh.btn':'زيارة حساب GitHub',
-  'tg.title':'خدمات تيليجرام الرسمية','tg.sub':'كل حسابات وقنوات ومحادثات وبوتات SARAB الرسمية في مكان واحد.','tg.open':'افتح تيليجرام',
+  'tg.title':'خدمات تيليجرام الرسمية','tg.sub':'كل حسابات SARAB وقنواتها وبوتاتها الرسمية في قائمة واحدة.','tg.open':'افتح تيليجرام',
   'type.person':'حساب شخصي','type.channel':'قناة','type.chat':'محادثة','type.bot':'بوت',
-  't.personal':['تيليجرام الشخصي','حساب التواصل الشخصي الرسمي على تيليجرام.'],
-  't.channel':['قناة SARAB الرسمية','القناة الرسمية لـ SARAB.'],
-  't.scan':['SARAB SCAN','بوت تيليجرام لتحليل المواقع والروابط.'],
-  't.apex':['APEX TEAM','بوت أدوات وخدمات على تيليجرام.'],
-  't.chat':['محادثة SARAB','وجهة المحادثة الرسمية على تيليجرام.'],
-  't.tools':['الخدمات والأدوات','خدمات وأدوات على تيليجرام.'],
-  't.publish':['النشر التلقائي','بوت للنشر التلقائي.'],
-  't.anime':['تحويل الصور إلى أنمي','بوت تيليجرام لتحويل الصور إلى فن مستوحى من الأنمي.'],
-  'contact.title':'لنبنِ معاً شيئاً يستحق المشاركة.','contact.sub':'أسرع طريقة للتواصل معي هي عبر تيليجرام.','contact.cta1':'تواصل مع SARAB على تيليجرام','contact.cta2':'انضم إلى القناة الرسمية','contact.eyebrow':'تواصل معي','projects.eyebrow':'أعمال مختارة','tg.eyebrow':'تجدني على تيليجرام',
+  't.personal':['تيليجرام الشخصي','خط مباشر للتواصل معي.'],
+  't.channel':['قناة SARAB الرسمية','القناة الرسمية.'],
+  't.scan':['SARAB SCAN','تحليل المواقع والروابط على تيليجرام.'],
+  't.apex':['APEX TEAM','بوت أدوات وخدمات تيليجرام.'],
+  't.chat':['محادثة SARAB','المحادثة الرسمية.'],
+  't.tools':['الخدمات والأدوات','خدمات وأدوات تيليجرام.'],
+  't.publish':['النشر التلقائي','بوت نشر تلقائي.'],
+  't.anime':['تحويل الصور إلى أنمي','يحوّل صورتك إلى فن بأسلوب الأنمي.'],
+  'contact.title':'لنبنِ معاً شيئاً يستحق المشاركة.','contact.sub':'أخبرني بما تريد بناءه. وتيليجرام أسرع طريقة للوصول إليّ.','contact.cta1':'راسلني على تيليجرام','contact.cta2':'انضم إلى القناة الرسمية','contact.eyebrow':'تواصل معي','projects.eyebrow':'أعمال مختارة','tg.eyebrow':'تجدني على تيليجرام',
   'contact.l1':'تيليجرام الشخصي','contact.l2':'القناة الرسمية','contact.l3':'محادثة تيليجرام',
+  'stmt.label':'المنهج','stmt.text':'كل مشروع يبدأ من مشكلة حقيقية. أُبقي البناء بسيطاً، والواجهة واضحة، والناتج شيئاً تستخدمه فعلاً.',
+  'svc.title':'ما أقدّمه','svc.sub':'بوتات ومواقع وكل ما يبقيها تعمل.',
+  'svc1t':'بوتات تيليجرام','svc1d':'بوتات للأدوات والإشراف والنشر وخدمات المستخدمين.','svc1s':'Python · JavaScript',
+  'svc2t':'بوتات واتساب','svc2d':'ردود تلقائية ومسارات رسائل على واتساب.','svc2s':'Python · JavaScript',
+  'svc3t':'مواقع ويب','svc3d':'مواقع نظيفة ومتجاوبة تُحمّل بسرعة وتُقرأ بسهولة.','svc3s':'HTML · CSS · JavaScript',
+  'svc4t':'تشغيل وأتمتة البوتات','svc4d':'تشغيل البوتات واستضافتها وصيانتها بعد الإطلاق.','svc4s':'استضافة · أتمتة',
+  'proc.title':'طريقة العمل','proc.sub':'أربع خطوات، بلا تخمين.',
+  'pr1t':'الاكتشاف','pr1d':'ما تحتاجه، وما يجب أن يفعله.','pr2t':'التخطيط','pr2d':'أبسط تقنيات تؤدي الغرض.','pr3t':'البناء','pr3d':'تنفيذ واختبار وتحسين.','pr4t':'التسليم','pr4d':'إطلاق مباشر مع مساحة للتطوير.',
   'footer.brand':'برمجة بهدف، وبناء بشغف.','footer.channel':'القناة','footer.rights':'جميع الحقوق محفوظة.','footer.top':'العودة للأعلى',
   'toast.lang':'اللغة: العربية','toast.dark':'الوضع الداكن','toast.light':'الوضع الفاتح','toast.soon':'سيتم إضافة هذا الرابط قريباً.','langBtn':'EN','langLabel':'تغيير اللغة','themeLabel':'تبديل السمة','menuLabel':'القائمة'
  }
@@ -490,7 +677,7 @@ var rows = CONFIG.telegram.map(function(x, i){
 }).join('');
 $('#rows').innerHTML = rows;
 
-var stripItems = ['Telegram bots','Websites','Automation','API integration','UI engineering','Maintenance'];
+var stripItems = ['Telegram bots','WhatsApp bots','Websites','Automation','API integration','Maintenance'];
 $('#strip').innerHTML = stripItems.concat(stripItems).map(function(s){ return '<span>' + s + '</span>'; }).join('');
 
 /* ---------- language + theme ---------- */
@@ -511,7 +698,7 @@ function applyLang(){
   $('#langBtn').textContent = lang === 'ar' ? 'EN' : 'AR';
   $('#langBtn').setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
   var title = $('#workTitle');
-  document.title = (lang === 'ar' ? 'سراب — مطوّر ومصمم رقمي' : 'SARAB — Developer & Digital Creator');
+  document.title = (lang === 'ar' ? 'سراب · مطوّر ومصمم رقمي' : 'SARAB · Developer & Digital Creator');
 }
 function applyTheme(v){
   document.documentElement.setAttribute('data-theme', v);
@@ -521,7 +708,7 @@ function applyTheme(v){
 }
 $('#langBtn').addEventListener('click', function(){ lang = lang === 'ar' ? 'en' : 'ar'; store.set('sarab-lang', lang); applyLang(); });
 $('#themeBtn').addEventListener('click', function(){ applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'); });
-applyTheme(store.get('sarab-theme', 'dark'));
+applyTheme(store.get('sarab-theme', 'light'));
 applyLang();
 $('#year').textContent = new Date().getFullYear();
 
@@ -546,19 +733,10 @@ if ('IntersectionObserver' in window) {
 /* ---------- entrance ---------- */
 (function(){
   var l = document.getElementById('loader'); if(!l) return;
-  var line = document.getElementById('bootLine'), hint = document.getElementById('bootHint');
-  var txt = 'build(ideas) → experiences';
-  var i = 0, gone = false, tm = null;
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function type(){
-    if (reduce) { if(line) line.textContent = txt; if(hint) hint.classList.add('show'); return; }
-    tm = setInterval(function(){
-      i++; if(line) line.textContent = txt.slice(0, i);
-      if (i >= txt.length) { clearInterval(tm); if(hint) hint.classList.add('show'); }
-    }, 38);
-  }
-  function hide(){ if(gone) return; gone = true; clearInterval(tm); l.classList.add('done'); setTimeout(function(){ l.remove(); }, 1000); }
-  type();
+  var hint = document.getElementById('bootHint');
+  var gone = false, tm = null;
+  function hide(){ if(gone) return; gone = true; clearTimeout(tm); l.classList.add('done'); setTimeout(function(){ l.remove(); }, 1000); }
+  tm = setTimeout(function(){ if(hint) hint.classList.add('show'); }, 1300);
   var cap = setTimeout(hide, 4600);
   ['pointerdown','keydown','wheel','touchstart','scroll'].forEach(function(e){
     addEventListener(e, function(){ clearTimeout(cap); hide(); }, { once: true, passive: true });
