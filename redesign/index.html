@@ -62,8 +62,6 @@ button{font:inherit;color:inherit}
 #bootLine{font-family:var(--mono);font-size:clamp(13px,2.6vw,16px);letter-spacing:.02em;color:var(--fg);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 #bootLine::after{content:"";display:inline-block;width:.55ch;height:1.05em;margin-left:2px;background:linear-gradient(180deg,var(--accent),var(--accent-2));vertical-align:-.16em;animation:caret 1s steps(1) infinite}
 @keyframes caret{50%{opacity:0}}
-#bootHint{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--fg-2);opacity:0;transition:opacity .45s ease}
-#bootHint.show{opacity:1}
 [dir="rtl"] .l-en{display:none}
 [dir="ltr"] .l-ar{display:none}
 
@@ -341,11 +339,6 @@ body{font-size:16.5px;line-height:1.62}
 .ent__big span:nth-child(3){animation-delay:.4s}
 .ent__big span:nth-child(3){color:var(--accent)}
 @keyframes entIn{to{opacity:1;transform:none}}
-.ent__hint{opacity:0;transition:opacity .6s ease;letter-spacing:.2em;color:var(--fg-2);border-bottom:1px solid var(--accent);padding-bottom:6px}
-.ent__hint.show{opacity:1}
-#loader .stage .l-ar{display:none}
-html[lang="ar"] #loader .stage .l-en{display:none}
-html[lang="ar"] #loader .stage .l-ar{display:inline}
 @media (max-width:560px){
   .ent__meta{font-size:.56rem;letter-spacing:.12em}
   .ent__big{font-size:clamp(1.9rem,9vw,3rem)}
@@ -399,7 +392,6 @@ html[dir="rtl"] .row:hover .row__arrow{transform:translateX(-6px)}
 .ent__core{display:flex;flex-direction:column;align-items:center;gap:clamp(24px,3.4vw,34px)}
 .ent__big span{direction:ltr;unicode-bidi:isolate}
 .ent__meta{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));text-align:center;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--fg-2);padding:0 20px}
-.ent__hint{margin-top:clamp(20px,4vw,34px)}
 .ent__mark{display:flex;gap:.02em;font-weight:800;font-size:clamp(3.4rem,15vw,8.6rem);line-height:.86;letter-spacing:-.03em;color:var(--fg);direction:ltr;unicode-bidi:isolate}
 .ent__mark span{display:inline-block;opacity:0;transform:translateY(.32em);animation:entMark .7s cubic-bezier(.2,.7,.2,1) forwards}
 .ent__mark span:nth-child(1){animation-delay:.04s}
@@ -809,7 +801,6 @@ html[data-theme="dark"] .band-edge{
       <span class="ent__mark" aria-label="SARAB"><span>S</span><span>A</span><span>R</span><span>A</span><span>B</span></span>
       <span class="ent__big"><span>Telegram bots.</span><span>Websites.</span><span>Automation.</span></span>
     </span>
-    <span id="bootHint" class="ent__hint mono"><span class="l-en">Tap anywhere to enter</span><span class="l-ar">اضغط في أي مكان للدخول</span></span>
     <span class="ent__meta mono">SARAB / Bots · Websites · Automation</span>
   </button>
 </div>
