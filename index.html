@@ -770,6 +770,17 @@ html[data-theme="dark"] .band-edge{
 
 .sec__title{text-decoration:underline;text-decoration-color:rgba(224,173,78,.7);text-decoration-thickness:.1em;text-underline-offset:.2em;text-decoration-skip-ink:none}
 .contact__list a{font-family:var(--display);font-weight:700;font-size:clamp(1.15rem,2.6vw,1.55rem);letter-spacing:-.02em;padding-block:20px;border-top:1px solid rgba(224,173,78,.55);border-bottom-color:rgba(224,173,78,.55)}
+/* intro: dark doorway, off-white mark, gold signature stroke */
+#loader .pane{background:#06080C}
+#loader .stage{color:#F4EFE6}
+#loader .ent__mark{color:#F4EFE6}
+#loader .ent__mark span:nth-child(5){color:#E9BE63}
+#loader .ent__big span{color:#F4EFE6}
+#loader .ent__big span:nth-child(3){color:#E9BE63}
+#loader .ent__meta{color:#A39C8E}
+#loader .ent__mark::after{height:clamp(16px,3.4vw,24px);background-image:linear-gradient(90deg,#B8862E 0%,#F0C25E 55%,#E9BE63 100%);background-size:100% 100%;animation:brushIn .9s .85s cubic-bezier(.55,.06,.3,1) both}
+[dir="rtl"] #loader .ent__mark::after{animation-name:brushInR}
+@media (prefers-reduced-motion:reduce){#loader .ent__mark::after{animation:none!important;clip-path:none}}
 </style>
 <script>
 /* entrance bootstrap: starts before the body is parsed, so nothing later can keep it stuck */
