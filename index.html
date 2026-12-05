@@ -611,7 +611,7 @@ body.entered .hero h1::after{animation:brushIn 1.15s .3s cubic-bezier(.55,.06,.3
   .hero h1::after,.sec__head .sec__idx::after{animation:none!important;clip-path:none}
 }
 /* ===== the bots: three ink cards, same hand ===== */
-.bots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,22px)}
+.bots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.8vw,22px)}
 @media (max-width:820px){.bots{grid-template-columns:1fr}}
 .bot{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:0;
   padding:clamp(22px,2.6vw,30px) clamp(18px,2.2vw,26px) clamp(18px,2.2vw,24px);
@@ -631,6 +631,7 @@ html[data-theme="dark"] .bot{background:radial-gradient(120% 90% at 88% -18%,rgb
 .bots.drawn .bot::before{clip-path:inset(0 0 0 0)}
 .bots.drawn .bot:nth-child(2)::before{transition-delay:.14s}
 .bots.drawn .bot:nth-child(3)::before{transition-delay:.28s}
+.bots.drawn .bot:nth-child(4)::before{transition-delay:.42s}
 .bot:hover,.bot:focus-visible{transform:translateY(-4px);box-shadow:0 20px 44px -24px rgba(0,0,0,.6)}
 .bot__n{font-size:.7rem;letter-spacing:.16em;color:var(--band-accent)}
 .bot__name{font-family:var(--display);font-size:clamp(1.3rem,2.2vw,1.7rem);line-height:1.1;letter-spacing:-.03em;margin:8px 0 0;color:var(--band-fg);font-weight:700}
@@ -932,7 +933,7 @@ html[data-theme="dark"] .band-edge{
     <div class="wrap">
       <div class="sec__head">
         <span class="sec__idx">02</span>
-        <h2 class="sec__title" data-i18n="bots.title">Three bots, ready to use</h2>
+        <h2 class="sec__title" data-i18n="bots.title">Four bots, ready to use</h2>
         <p class="sec__sub" data-i18n="bots.sub">I built these and run them myself. Tap one and it opens in Telegram.</p>
       </div>
       <div class="bots">
@@ -955,6 +956,13 @@ html[data-theme="dark"] .band-edge{
           <h3 class="bot__name">SARAB Hosting</h3>
           <span class="bot__user mono">@SarabHostingBot</span>
           <p class="bot__line" data-i18n="bots3d">Upload a Node, Python or shell file and it runs as a live bot, with logs and restarts.</p>
+          <span class="bot__go mono" data-i18n="bots.open">Open</span>
+        </a>
+        <a class="bot" href="https://t.me/MondyStickersBot" target="_blank" rel="noopener">
+          <span class="bot__n mono">04</span>
+          <h3 class="bot__name">SARAB Stickers</h3>
+          <span class="bot__user mono">@MondyStickersBot</span>
+          <p class="bot__line" data-i18n="bots4d">Send it a video and it sends back a sticker, with the sound.</p>
           <span class="bot__go mono" data-i18n="bots.open">Open</span>
         </a>
       </div>
@@ -1113,10 +1121,11 @@ const I18N = {
   't.anime':['Image to Anime','Turns a photo into anime-style art.'],
   'contact.title':"LET'S BUILD SOMETHING WORTH SHARING.",'contact.sub':'Tell me what you want to build. Telegram is the fastest way to reach me.','contact.cta1':'Message me on Telegram','contact.cta2':'Join the Official Channel','contact.eyebrow':'Get in touch','projects.eyebrow':'Selected work','tg.eyebrow':'Find me on Telegram',
   'contact.l1':'Personal Telegram','contact.l2':'Official channel','contact.l3':'Telegram chat',
-  'bots.title':'Three bots, ready to use','bots.sub':'I built these and run them myself. Tap one and it opens in Telegram.','bots.open':'Open',
+  'bots.title':'Four bots, ready to use','bots.sub':'I built these and run them myself. Tap one and it opens in Telegram.','bots.open':'Open',
   'bots1d':'Photos into one PDF, files into a ZIP, any link into a QR, and more.',
   'bots2d':'Your own storage on Telegram: send it anything and it is saved, with a web view and an owner panel.',
   'bots3d':'Upload a Node, Python or shell file and it runs as a live bot, with logs and restarts.',
+  'bots4d':'Send it a video and it sends back a sticker, with the sound.',
   'svc.title':'What I Do','svc.sub':'Bots, websites, and the plumbing that keeps them running.',
   'svc1t':'Telegram bots','svc1d':'Bots for tools, moderation, publishing and user services.','svc1s':'Python · JavaScript',
   'svc2t':'WhatsApp bots','svc2d':'Automated replies and message workflows on WhatsApp.','svc2s':'Python · JavaScript',
@@ -1168,10 +1177,11 @@ const I18N = {
   't.anime':['تحويل الصور إلى أنمي','يحوّل صورتك إلى فن بأسلوب الأنمي.'],
   'contact.title':'لنبنِ معاً شيئاً يستحق المشاركة.','contact.sub':'أخبرني بما تريد بناءه. وتيليجرام أسرع طريقة للوصول إليّ.','contact.cta1':'راسلني على تيليجرام','contact.cta2':'انضم إلى القناة الرسمية','contact.eyebrow':'تواصل معي','projects.eyebrow':'أعمال مختارة','tg.eyebrow':'تجدني على تيليجرام',
   'contact.l1':'تيليجرام الشخصي','contact.l2':'القناة الرسمية','contact.l3':'محادثة تيليجرام',
-  'bots.title':'تلات بوتات جاهزة','bots.sub':'أنا اللي بنيتهم وبشغّلهم. دوس على واحد ويفتح في تيليجرام.','bots.open':'افتح',
+  'bots.title':'أربع بوتات جاهزة','bots.sub':'أنا اللي بنيتهم وبشغّلهم. دوس على واحد ويفتح في تيليجرام.','bots.open':'افتح',
   'bots1d':'صورك تبقى PDF واحد، وملفاتك ZIP، وأي لينك يطلع QR، وكمان حاجات تانية.',
   'bots2d':'تخزينك الخاص على تيليجرام: ابعتله أي حاجة تتسجل، ومعاه واجهة ويب ولوحة تحكم ليك.',
   'bots3d':'ارفع ملف Node أو Python أو شل ويشتغل بوت شغال، مع اللوجز وإعادة التشغيل.',
+  'bots4d':'ابعتله فيديو يرجّعلك ستيكر بصوته.',
   'svc.title':'ما أقدّمه','svc.sub':'بوتات ومواقع وكل ما يبقيها تعمل.',
   'svc1t':'بوتات تيليجرام','svc1d':'بوتات للأدوات والإشراف والنشر وخدمات المستخدمين.','svc1s':'Python · JavaScript',
   'svc2t':'بوتات واتساب','svc2d':'ردود تلقائية ومسارات رسائل على واتساب.','svc2s':'Python · JavaScript',
