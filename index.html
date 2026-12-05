@@ -499,27 +499,43 @@ body,.mono,#bootLine,#bootHint,.mark,.bar__nav a,.talk,.chip,.btn,.row__type,.ch
 html[data-theme="dark"]{
   --f1:#E0AD4E; --f2:#FF7A45; --f3:#F0524F; --f4:#4FBF63; --f5:#7C93FF;
 }
+/* ===== THE TWO-COLOUR LINE: gold and blue only, drifting slowly into each other ===== */
+:root{--drift-a:#B4761F;--drift-b:#2C43C0;
+  --line2:linear-gradient(90deg,var(--drift-a) 0%,var(--drift-b) 50%,var(--drift-a) 100%);
+  --brush:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22520%22%20height%3D%226%22%20viewBox%3D%220%200%20520%206%22%3E%3Cpath%20d%3D%22M4.00%204.14%20L8.27%204.20%20L12.53%204.23%20L16.80%204.24%20L21.07%204.24%20L25.34%204.24%20L29.60%204.24%20L33.87%204.23%20L38.14%204.22%20L42.40%204.21%20L46.67%204.19%20L50.94%204.18%20L55.20%204.16%20L59.47%204.15%20L63.74%204.13%20L68.00%204.12%20L72.27%204.11%20L76.54%204.10%20L80.80%204.09%20L85.07%204.08%20L89.33%204.08%20L93.60%204.08%20L97.87%204.08%20L102.13%204.09%20L106.40%204.10%20L110.67%204.11%20L114.93%204.13%20L119.20%204.15%20L123.46%204.17%20L127.73%204.19%20L132.00%204.21%20L136.26%204.24%20L140.53%204.26%20L144.80%204.29%20L149.06%204.31%20L153.33%204.34%20L157.60%204.36%20L161.86%204.38%20L166.13%204.40%20L170.40%204.42%20L174.66%204.44%20L178.93%204.45%20L183.20%204.45%20L187.47%204.46%20L191.73%204.46%20L196.00%204.45%20L200.27%204.44%20L204.54%204.42%20L208.81%204.40%20L213.07%204.38%20L217.34%204.35%20L221.61%204.32%20L225.88%204.28%20L230.14%204.23%20L234.41%204.19%20L238.68%204.14%20L242.95%204.09%20L247.21%204.03%20L251.48%203.97%20L255.75%203.91%20L260.01%203.85%20L264.28%203.80%20L268.55%203.74%20L272.81%203.68%20L277.08%203.62%20L281.35%203.56%20L285.61%203.51%20L289.88%203.46%20L294.14%203.41%20L298.41%203.37%20L302.67%203.33%20L306.94%203.30%20L311.21%203.27%20L315.47%203.24%20L319.74%203.22%20L324.00%203.21%20L328.27%203.20%20L332.53%203.19%20L336.80%203.19%20L341.06%203.20%20L345.33%203.20%20L349.60%203.22%20L353.86%203.23%20L358.13%203.25%20L362.39%203.27%20L366.66%203.30%20L370.93%203.33%20L375.19%203.35%20L379.46%203.38%20L383.73%203.41%20L387.99%203.44%20L392.26%203.47%20L396.53%203.50%20L400.79%203.52%20L405.06%203.55%20L409.33%203.57%20L413.60%203.59%20L417.86%203.60%20L422.13%203.61%20L426.40%203.62%20L430.66%203.63%20L434.93%203.63%20L439.20%203.63%20L443.47%203.62%20L447.73%203.61%20L452.00%203.60%20L456.27%203.58%20L460.54%203.57%20L464.80%203.54%20L469.07%203.52%20L473.34%203.50%20L477.60%203.47%20L481.87%203.44%20L486.14%203.42%20L490.40%203.39%20L494.67%203.36%20L498.94%203.33%20L503.20%203.30%20L507.47%203.27%20L511.73%203.24%20L516.00%203.17%20L516.00%202.12%20L511.73%202.05%20L507.47%202.03%20L503.20%202.02%20L498.93%202.01%20L494.66%202.00%20L490.40%202.00%20L486.13%202.01%20L481.86%202.01%20L477.60%202.01%20L473.33%202.02%20L469.06%202.02%20L464.80%202.02%20L460.53%202.03%20L456.27%202.03%20L452.00%202.03%20L447.73%202.02%20L443.47%202.01%20L439.20%202.01%20L434.93%201.99%20L430.67%201.98%20L426.40%201.96%20L422.14%201.94%20L417.87%201.91%20L413.60%201.88%20L409.34%201.85%20L405.07%201.82%20L400.81%201.79%20L396.54%201.75%20L392.27%201.72%20L388.01%201.68%20L383.74%201.64%20L379.47%201.60%20L375.21%201.56%20L370.94%201.53%20L366.67%201.49%20L362.41%201.46%20L358.14%201.43%20L353.87%201.40%20L349.60%201.38%20L345.34%201.36%20L341.07%201.35%20L336.80%201.34%20L332.53%201.33%20L328.27%201.33%20L324.00%201.34%20L319.73%201.35%20L315.46%201.37%20L311.19%201.39%20L306.93%201.41%20L302.66%201.45%20L298.39%201.48%20L294.12%201.52%20L289.86%201.57%20L285.59%201.62%20L281.32%201.67%20L277.05%201.72%20L272.79%201.78%20L268.52%201.84%20L264.25%201.90%20L259.99%201.96%20L255.72%202.01%20L251.45%202.07%20L247.19%202.13%20L242.92%202.19%20L238.66%202.24%20L234.39%202.29%20L230.12%202.34%20L225.86%202.39%20L221.59%202.43%20L217.33%202.46%20L213.06%202.50%20L208.79%202.53%20L204.53%202.55%20L200.26%202.57%20L196.00%202.58%20L191.73%202.59%20L187.47%202.60%20L183.20%202.60%20L178.93%202.60%20L174.67%202.60%20L170.40%202.59%20L166.14%202.58%20L161.87%202.56%20L157.60%202.55%20L153.34%202.53%20L149.07%202.51%20L144.80%202.50%20L140.54%202.48%20L136.27%202.46%20L132.00%202.45%20L127.74%202.43%20L123.47%202.42%20L119.20%202.41%20L114.94%202.41%20L110.67%202.40%20L106.40%202.40%20L102.13%202.40%20L97.87%202.41%20L93.60%202.42%20L89.33%202.43%20L85.06%202.45%20L80.80%202.47%20L76.53%202.49%20L72.26%202.52%20L68.00%202.54%20L63.73%202.57%20L59.46%202.61%20L55.20%202.64%20L50.93%202.68%20L46.66%202.71%20L42.40%202.75%20L38.13%202.78%20L33.86%202.82%20L29.60%202.86%20L25.33%202.89%20L21.06%202.92%20L16.80%202.95%20L12.53%202.99%20L8.27%203.02%20L4.00%203.09%20Z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E");
+  --brush2:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22520%22%20height%3D%229%22%20viewBox%3D%220%200%20520%209%22%3E%3Cpath%20d%3D%22M4.00%205.14%20L8.27%205.23%20L12.54%205.27%20L16.80%205.29%20L21.07%205.30%20L25.34%205.30%20L29.61%205.30%20L33.87%205.30%20L38.14%205.29%20L42.41%205.28%20L46.67%205.27%20L50.94%205.26%20L55.21%205.25%20L59.47%205.24%20L63.74%205.22%20L68.01%205.21%20L72.27%205.20%20L76.54%205.20%20L80.80%205.19%20L85.07%205.19%20L89.34%205.19%20L93.60%205.19%20L97.87%205.20%20L102.13%205.21%20L106.40%205.22%20L110.66%205.23%20L114.93%205.25%20L119.20%205.27%20L123.46%205.29%20L127.73%205.31%20L131.99%205.34%20L136.26%205.37%20L140.53%205.39%20L144.79%205.42%20L149.06%205.45%20L153.33%205.47%20L157.59%205.50%20L161.86%205.52%20L166.13%205.54%20L170.40%205.56%20L174.66%205.58%20L178.93%205.59%20L183.20%205.60%20L187.47%205.60%20L191.74%205.60%20L196.00%205.59%20L200.27%205.59%20L204.54%205.57%20L208.81%205.55%20L213.08%205.53%20L217.35%205.50%20L221.61%205.46%20L225.88%205.43%20L230.15%205.38%20L234.42%205.34%20L238.68%205.29%20L242.95%205.24%20L247.22%205.18%20L251.49%205.12%20L255.75%205.06%20L260.02%205.00%20L264.29%204.94%20L268.55%204.89%20L272.82%204.83%20L277.09%204.77%20L281.35%204.71%20L285.62%204.66%20L289.88%204.61%20L294.15%204.56%20L298.41%204.52%20L302.68%204.48%20L306.94%204.44%20L311.21%204.41%20L315.47%204.39%20L319.74%204.37%20L324.00%204.35%20L328.27%204.34%20L332.53%204.33%20L336.80%204.33%20L341.06%204.34%20L345.33%204.34%20L349.59%204.36%20L353.86%204.37%20L358.13%204.39%20L362.39%204.41%20L366.66%204.43%20L370.92%204.46%20L375.19%204.49%20L379.46%204.51%20L383.72%204.54%20L387.99%204.57%20L392.26%204.60%20L396.52%204.62%20L400.79%204.64%20L405.06%204.67%20L409.33%204.69%20L413.59%204.70%20L417.86%204.72%20L422.13%204.73%20L426.40%204.73%20L430.66%204.74%20L434.93%204.73%20L439.20%204.73%20L443.47%204.72%20L447.73%204.71%20L452.00%204.69%20L456.27%204.68%20L460.54%204.66%20L464.80%204.63%20L469.07%204.61%20L473.34%204.58%20L477.60%204.55%20L481.87%204.52%20L486.14%204.48%20L490.40%204.45%20L494.67%204.42%20L498.94%204.38%20L503.20%204.35%20L507.47%204.31%20L511.73%204.27%20L516.00%204.17%20L516.00%202.31%20L511.73%202.22%20L507.47%202.19%20L503.20%202.17%20L498.93%202.16%20L494.66%202.15%20L490.40%202.14%20L486.13%202.14%20L481.86%202.14%20L477.60%202.14%20L473.33%202.14%20L469.06%202.14%20L464.80%202.14%20L460.53%202.14%20L456.26%202.13%20L452.00%202.13%20L447.73%202.12%20L443.47%202.11%20L439.20%202.10%20L434.94%202.09%20L430.67%202.07%20L426.40%202.05%20L422.14%202.02%20L417.87%202.00%20L413.61%201.97%20L409.34%201.94%20L405.08%201.90%20L400.81%201.87%20L396.54%201.83%20L392.28%201.79%20L388.01%201.75%20L383.74%201.71%20L379.48%201.67%20L375.21%201.63%20L370.94%201.59%20L366.68%201.56%20L362.41%201.52%20L358.14%201.49%20L353.87%201.47%20L349.61%201.44%20L345.34%201.42%20L341.07%201.41%20L336.80%201.40%20L332.53%201.39%20L328.26%201.39%20L324.00%201.40%20L319.73%201.41%20L315.46%201.42%20L311.19%201.44%20L306.92%201.47%20L302.65%201.50%20L298.39%201.53%20L294.12%201.57%20L289.85%201.62%20L285.58%201.67%20L281.31%201.72%20L277.05%201.77%20L272.78%201.83%20L268.51%201.89%20L264.25%201.95%20L259.98%202.01%20L255.71%202.06%20L251.45%202.12%20L247.18%202.18%20L242.91%202.24%20L238.65%202.29%20L234.38%202.34%20L230.12%202.39%20L225.85%202.44%20L221.59%202.48%20L217.32%202.52%20L213.06%202.55%20L208.79%202.58%20L204.53%202.60%20L200.26%202.62%20L196.00%202.64%20L191.73%202.65%20L187.47%202.66%20L183.20%202.66%20L178.94%202.66%20L174.67%202.66%20L170.40%202.65%20L166.14%202.64%20L161.87%202.63%20L157.61%202.61%20L153.34%202.60%20L149.07%202.58%20L144.81%202.57%20L140.54%202.55%20L136.27%202.53%20L132.01%202.52%20L127.74%202.51%20L123.47%202.50%20L119.20%202.49%20L114.94%202.48%20L110.67%202.48%20L106.40%202.48%20L102.13%202.49%20L97.87%202.50%20L93.60%202.51%20L89.33%202.52%20L85.06%202.54%20L80.80%202.56%20L76.53%202.59%20L72.26%202.62%20L67.99%202.65%20L63.73%202.68%20L59.46%202.72%20L55.19%202.75%20L50.93%202.79%20L46.66%202.83%20L42.39%202.87%20L38.13%202.91%20L33.86%202.95%20L29.59%202.99%20L25.33%203.03%20L21.06%203.07%20L16.80%203.11%20L12.53%203.15%20L8.27%203.19%20L4.00%203.28%20Z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M150.00%207.06%20L151.50%207.13%20L153.00%207.15%20L154.50%207.17%20L156.00%207.18%20L157.50%207.18%20L159.00%207.18%20L160.50%207.18%20L162.00%207.18%20L163.50%207.18%20L165.00%207.17%20L166.50%207.16%20L168.00%207.16%20L169.50%207.15%20L171.00%207.14%20L172.50%207.14%20L174.00%207.13%20L175.50%207.13%20L177.00%207.13%20L178.50%207.12%20L180.00%207.13%20L181.50%207.13%20L183.00%207.13%20L184.50%207.14%20L186.00%207.15%20L187.50%207.16%20L189.00%207.17%20L190.50%207.19%20L192.00%207.20%20L193.50%207.22%20L195.00%207.23%20L196.50%207.25%20L198.00%207.27%20L199.50%207.29%20L201.00%207.31%20L202.50%207.33%20L204.00%207.35%20L205.50%207.36%20L207.00%207.38%20L208.50%207.39%20L210.00%207.40%20L211.50%207.41%20L213.00%207.42%20L214.50%207.42%20L216.00%207.42%20L217.50%207.42%20L219.00%207.42%20L220.50%207.41%20L222.01%207.39%20L223.51%207.38%20L225.01%207.36%20L226.51%207.34%20L228.01%207.31%20L229.51%207.29%20L231.01%207.26%20L232.51%207.22%20L234.01%207.19%20L235.51%207.15%20L237.01%207.12%20L238.51%207.08%20L240.01%207.04%20L241.51%207.00%20L243.01%206.96%20L244.51%206.92%20L246.01%206.89%20L247.51%206.85%20L249.01%206.81%20L250.51%206.78%20L252.01%206.75%20L253.51%206.72%20L255.01%206.70%20L256.51%206.67%20L258.01%206.65%20L259.50%206.64%20L261.00%206.62%20L262.50%206.61%20L264.00%206.60%20L265.50%206.60%20L267.00%206.60%20L268.50%206.60%20L270.00%206.61%20L271.50%206.61%20L273.00%206.62%20L274.49%206.64%20L275.99%206.65%20L277.49%206.67%20L278.99%206.68%20L280.49%206.70%20L281.99%206.72%20L283.49%206.73%20L284.99%206.75%20L286.49%206.77%20L287.99%206.79%20L289.49%206.80%20L290.99%206.81%20L292.50%206.83%20L294.00%206.84%20L295.50%206.84%20L297.00%206.85%20L298.50%206.85%20L300.00%206.85%20L301.50%206.85%20L303.00%206.85%20L304.50%206.84%20L306.00%206.83%20L307.50%206.82%20L309.00%206.81%20L310.50%206.79%20L312.00%206.77%20L313.50%206.75%20L315.00%206.73%20L316.50%206.71%20L318.00%206.69%20L319.50%206.66%20L321.00%206.64%20L322.50%206.61%20L324.00%206.59%20L325.50%206.56%20L327.00%206.53%20L328.50%206.50%20L330.00%206.43%20L330.00%206.31%20L328.50%206.24%20L327.00%206.21%20L325.50%206.20%20L324.00%206.18%20L322.50%206.18%20L321.00%206.17%20L319.50%206.17%20L318.00%206.17%20L316.50%206.17%20L315.00%206.16%20L313.50%206.16%20L312.00%206.16%20L310.50%206.16%20L309.00%206.16%20L307.50%206.16%20L306.00%206.15%20L304.50%206.14%20L303.00%206.14%20L301.50%206.12%20L300.00%206.11%20L298.50%206.10%20L297.00%206.08%20L295.50%206.06%20L294.00%206.04%20L292.50%206.02%20L291.01%206.00%20L289.51%205.97%20L288.01%205.95%20L286.51%205.92%20L285.01%205.89%20L283.51%205.87%20L282.01%205.84%20L280.51%205.81%20L279.01%205.79%20L277.51%205.76%20L276.01%205.74%20L274.51%205.72%20L273.00%205.70%20L271.50%205.68%20L270.00%205.67%20L268.50%205.66%20L267.00%205.65%20L265.50%205.64%20L264.00%205.64%20L262.50%205.65%20L261.00%205.65%20L259.50%205.66%20L257.99%205.67%20L256.49%205.69%20L254.99%205.71%20L253.49%205.73%20L251.99%205.76%20L250.49%205.79%20L248.99%205.82%20L247.49%205.85%20L245.99%205.89%20L244.49%205.92%20L242.99%205.96%20L241.49%206.00%20L239.99%206.04%20L238.49%206.08%20L236.99%206.12%20L235.49%206.16%20L233.99%206.19%20L232.49%206.23%20L230.99%206.26%20L229.49%206.29%20L227.99%206.32%20L226.49%206.35%20L224.99%206.38%20L223.49%206.40%20L221.99%206.42%20L220.50%206.43%20L219.00%206.44%20L217.50%206.45%20L216.00%206.46%20L214.50%206.47%20L213.00%206.47%20L211.50%206.47%20L210.00%206.46%20L208.50%206.46%20L207.00%206.45%20L205.50%206.44%20L204.00%206.44%20L202.50%206.43%20L201.00%206.41%20L199.50%206.40%20L198.00%206.39%20L196.50%206.38%20L195.00%206.37%20L193.50%206.37%20L192.00%206.36%20L190.50%206.36%20L189.00%206.35%20L187.50%206.35%20L186.00%206.35%20L184.50%206.36%20L183.00%206.36%20L181.50%206.37%20L180.00%206.38%20L178.50%206.40%20L177.00%206.41%20L175.50%206.43%20L174.00%206.45%20L172.50%206.47%20L171.00%206.50%20L169.50%206.52%20L168.00%206.55%20L166.50%206.57%20L165.00%206.60%20L163.50%206.63%20L162.00%206.66%20L160.50%206.69%20L159.00%206.72%20L157.50%206.75%20L156.00%206.77%20L154.50%206.80%20L153.00%206.83%20L151.50%206.87%20L150.00%206.94%20Z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E")}
+.brushline{-webkit-mask-image:var(--brush);mask-image:var(--brush);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  -webkit-mask-position:center;mask-position:center}
+html[data-theme="dark"]{--drift-a:#E0AD4E;--drift-b:#7C93FF}
+@keyframes lineDrift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes spineDrift{0%{background-position:0 0}100%{background-position:0 -256px}}
+.line2,.hero__set::before,.sec__head::after,#prog,.band-edge{
+  background-image:var(--line2);background-size:200% 100%;background-repeat:no-repeat;
+  animation:lineDrift 26s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){
+  .hero__set::before,.sec__head::after,#prog,.band-edge,.contact::after,.spine,.hero__filament{
+    animation:none!important;background-position:50% 50%!important}
+}
 /* the index: a spectrum hairline on top, one coloured filament per row */
 .hero__set{position:relative;border-top:0}
-.hero__set::before{content:"";position:absolute;inset-inline:0;top:0;height:1px;
-  background:linear-gradient(90deg,var(--f1),var(--f2) 26%,var(--f3) 52%,var(--f4) 76%,var(--f5));opacity:.85}
+.hero__set::before{content:"";position:absolute;inset-inline:0;top:-2.5px;height:6px;opacity:.95;
+  -webkit-mask-image:var(--brush);mask-image:var(--brush);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  -webkit-mask-position:center;mask-position:center}
 .hero__set li{position:relative}
 .hero__set li::after{content:"";position:absolute;bottom:-1px;inset-inline-start:0;width:26px;height:1px;background:var(--row-c);opacity:.9}
-.hero__set li:nth-child(1){--row-c:var(--f1)}
-.hero__set li:nth-child(2){--row-c:var(--f2)}
-.hero__set li:nth-child(3){--row-c:var(--f3)}
-.hero__set li:nth-child(4){--row-c:var(--f4)}
-.hero__set li:nth-child(5){--row-c:var(--f5)}
-.hero__set li:nth-child(1) .hero__set-n{color:var(--f1)}
-.hero__set li:nth-child(2) .hero__set-n{color:var(--f2)}
-.hero__set li:nth-child(3) .hero__set-n{color:var(--f3)}
-.hero__set li:nth-child(4) .hero__set-n{color:var(--f4)}
-.hero__set li:nth-child(5) .hero__set-n{color:var(--f5)}
+.hero__set li:nth-child(odd){--row-c:var(--drift-a)}
+.hero__set li:nth-child(even){--row-c:var(--drift-b)}
+.hero__set li:nth-child(odd) .hero__set-n{color:var(--drift-a)}
+.hero__set li:nth-child(even) .hero__set-n{color:var(--drift-b)}
 /* the closing line: a segmented brush rule instead of one flat bar */
-.hero__close::before{width:52px;background:linear-gradient(90deg,var(--f1) 0 18px,var(--f3) 18px 32px,var(--f4) 32px 40px,transparent 40px)}
+.hero__close::before{width:52px;background:linear-gradient(90deg,var(--drift-a) 0 30px,var(--drift-b) 30px 52px)}
 /* a thin filament that runs down the page edge of the hero */
 .hero__filament{position:absolute;inset-block:0;inset-inline-start:0;width:2px;pointer-events:none;z-index:-1;
-  background:linear-gradient(180deg,transparent 0 6%,var(--f1) 6% 28%,transparent 28% 32%,var(--f3) 32% 46%,transparent 46% 50%,var(--f4) 50% 58%,transparent 58% 62%,var(--f2) 62% 86%,transparent 86%)}
+  background:linear-gradient(180deg,transparent 0 6%,var(--drift-a) 6% 28%,transparent 28% 32%,var(--drift-b) 32% 46%,transparent 46% 50%,var(--drift-a) 50% 58%,transparent 58% 62%,var(--drift-b) 62% 86%,transparent 86%)}
 /* the X from the painting, drawn as two hairlines behind the hero copy */
 .hero__x{position:absolute;top:2%;inset-inline-start:4%;width:clamp(260px,40vw,600px);aspect-ratio:1;pointer-events:none;z-index:-1;opacity:.5}
 /* printer's registration frame around the painting: gold at one corner, red at the other */
@@ -531,21 +547,24 @@ html[data-theme="light"] .hero__filament{opacity:.75}
 /* three-stroke brush marks before the small labels */
 .sec__idx,.sec__head .mono,.contact__sideh{display:inline-flex;align-items:center;gap:9px}
 .sec__idx::before,.sec__head .mono::before,.contact__sideh::before{content:"";width:12px;height:8px;flex:0 0 auto;
-  background:linear-gradient(90deg,var(--f1) 0 1.5px,transparent 1.5px 4px,var(--f3) 4px 5.5px,transparent 5.5px 8px,var(--f4) 8px 9.5px,transparent 9.5px)}
+  background:linear-gradient(90deg,var(--drift-a) 0 1.5px,transparent 1.5px 4px,var(--drift-b) 4px 5.5px,transparent 5.5px 8px,var(--drift-a) 8px 9.5px,transparent 9.5px)}
 /* the ink band is dark in both themes, so it keeps the bright set of filaments */
 .contact__list li:nth-child(1) a::before{color:#E0AD4E}
 .contact__list li:nth-child(2) a::before{color:#F0524F}
 .contact__list li:nth-child(3) a::before{color:#4FBF63}
 .contact__list li:nth-child(4) a::before{color:#7C93FF}
-.contact__sideh::before,.contact .sec__head .mono::before{background:linear-gradient(90deg,#E0AD4E 0 1.5px,transparent 1.5px 4px,#F0524F 4px 5.5px,transparent 5.5px 8px,#4FBF63 8px 9.5px,transparent 9.5px)}
+.contact__sideh::before,.contact .sec__head .mono::before{background:linear-gradient(90deg,var(--bf1) 0 1.5px,transparent 1.5px 4px,var(--bf5) 4px 5.5px,transparent 5.5px 8px,var(--bf1) 8px 9.5px,transparent 9.5px)}
 /* every section rule is a filament now */
 .sec__head{position:relative;border-bottom:0}
-.sec__head::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;
-  background:linear-gradient(90deg,var(--f1),var(--f2) 26%,var(--f3) 52%,var(--f4) 76%,var(--f5));opacity:.7}
+.sec__head::after{content:"";position:absolute;inset-inline:0;bottom:-2.5px;height:6px;opacity:.8;
+  -webkit-mask-image:var(--brush);mask-image:var(--brush);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  -webkit-mask-position:center;mask-position:center}
 /* the ticker's rules become a filament too */
-.strip{border-image:linear-gradient(90deg,var(--f1),var(--f2) 26%,var(--f3) 52%,var(--f4) 76%,var(--f5)) 1}
+.strip{border-image:linear-gradient(90deg,var(--drift-a),var(--drift-b),var(--drift-a)) 1}
 /* the reading-progress line becomes a spectrum filament */
-#prog{background:linear-gradient(90deg,var(--f1),var(--f2),var(--f3),var(--f4),var(--f5))}
+#prog{background-image:var(--line2);background-size:200% 100%;animation:lineDrift 26s ease-in-out infinite}
 @media (max-width:760px){
   .hero__filament{display:none}
   .hero__x{width:66vw;inset-inline-start:-18%;top:3%;opacity:.45}
@@ -556,11 +575,9 @@ html[data-theme="light"] .hero__filament{opacity:.75}
 body{position:relative}
 .spine{position:absolute;inset-block:0;inset-inline-start:calc(var(--pad) * .5);width:2px;z-index:-1;pointer-events:none;opacity:.6;
   background:repeating-linear-gradient(180deg,
-    var(--f1) 0 86px,transparent 86px 128px,
-    var(--f3) 128px 206px,transparent 206px 250px,
-    var(--f4) 250px 318px,transparent 318px 360px,
-    var(--f2) 360px 436px,transparent 436px 480px,
-    var(--f5) 480px 540px,transparent 540px 600px)}
+    var(--drift-a) 0 86px,transparent 86px 128px,
+    var(--drift-b) 128px 214px,transparent 214px 256px);
+  animation:spineDrift 120s linear infinite}
 html[data-theme="light"] .spine{opacity:.45}
 /* the painting's gold squiggle, hand-drawn, as the divider above every section */
 :root{
@@ -596,9 +613,7 @@ html[data-theme="dark"]{
 }
 .contact{
   position:relative;isolation:isolate;
-  background:
-    linear-gradient(90deg,var(--bf1),var(--bf2) 26%,var(--bf3) 52%,var(--bf4) 76%,var(--bf5)) top/100% 2px no-repeat,
-    linear-gradient(180deg,var(--band-bg) 0%,var(--band-bg) 58%,var(--band-bg-2) 100%);
+  background:linear-gradient(180deg,var(--band-bg) 0%,var(--band-bg) 58%,var(--band-bg-2) 100%);
   color:var(--band-fg);border-top:0}
 .sec.contact{padding-top:clamp(74px,10vw,132px)}
 /* the gold squiggle carries into the band, at full strength */
@@ -606,11 +621,9 @@ html[data-theme="dark"]{
 /* the filament keeps running through the band, full strength, and never crowds the text */
 .contact::after{content:"";position:absolute;inset-block:0;inset-inline-start:calc(var(--pad) * .5);width:2px;z-index:0;pointer-events:none;opacity:.92;
   background:repeating-linear-gradient(180deg,
-    var(--bf1) 0 86px,transparent 86px 128px,
-    var(--bf3) 128px 206px,transparent 206px 250px,
-    var(--bf4) 250px 318px,transparent 318px 360px,
-    var(--bf2) 360px 436px,transparent 436px 480px,
-    var(--bf5) 480px 540px,transparent 540px 600px)}
+    var(--drift-a) 0 86px,transparent 86px 128px,
+    var(--drift-b) 128px 214px,transparent 214px 256px);
+  animation:spineDrift 120s linear infinite}
 @media (max-width:900px){.contact::after{display:none}}
 .contact .wrap{position:relative;z-index:1}
 .contact h2{color:var(--band-fg)}
@@ -662,6 +675,78 @@ body.entered .hero__x::after{transform-origin:100% 50%;animation:xdraw2 1.05s cu
   .sign__mark path{transition:none;stroke-dashoffset:0}
   body.entered .hero__x::before,body.entered .hero__x::after{animation:none}
 }
+
+/* ================= CLOSING BAND VARIANTS (?band=1|2|3) ================= */
+.contact{--drift-a:#E0AD4E;--drift-b:#7C93FF}
+html[data-theme="dark"] .contact{--drift-a:#B4761F;--drift-b:#2C43C0}
+.band-edge{display:block;position:absolute;top:-3px;inset-inline:0;height:9px;z-index:2;pointer-events:none;
+  -webkit-mask-image:var(--brush2);mask-image:var(--brush2);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  -webkit-mask-position:center;mask-position:center}
+html[data-band]{}
+/* numbers take their own variable so a variant can re-tune them without touching the seam */
+:root{--bn1:var(--bf1);--bn2:var(--bf2);--bn3:var(--bf3);--bn4:var(--bf4);--bn5:var(--bf5)}
+.contact__list li:nth-child(1) a::before{color:var(--bn1)}
+.contact__list li:nth-child(2) a::before{color:var(--bn2)}
+.contact__list li:nth-child(3) a::before{color:var(--bn4)}
+.contact__list li:nth-child(4) a::before{color:var(--bn5)}
+
+/* --- 1: indigo that stays indigo --- */
+html[data-band="1"]{
+  --band-bg:#1B2467;
+  --band-fg:#F7F8FA;--band-dim:rgba(247,248,250,.80);--band-dim-2:rgba(247,248,250,.66);
+  --band-line:rgba(247,248,250,.34);--band-line-2:rgba(247,248,250,.20);
+  --band-accent:#F0C25E;--bf1:#E0AD4E;--bf2:#FF7A45;--bf3:#FF6B66;--bf4:#4FBF63;--bf5:#7C93FF}
+html[data-band="1"] .contact{--drift-a:#E0AD4E;--drift-b:#7C93FF}
+html[data-band="1"] .contact{background:
+  linear-gradient(180deg,#20296F 0%,#1B2467 58%,#151C56 100%)}
+html[data-theme="dark"][data-band="1"]{--band-bg:#26308A;--bf2:#FF9A6B;--bf3:#FF8A85;--bf5:#AFC0FF}
+html[data-theme="dark"][data-band="1"] .contact{background:
+  linear-gradient(180deg,#2E3A9C 0%,#26308A 55%,#1C2470 100%)}
+
+/* --- 2: burnt orange from the painting --- */
+html[data-band="2"]{
+  --band-bg:#8E3512;
+  --band-fg:#FFF6EC;--band-dim:rgba(255,246,236,.84);--band-dim-2:rgba(255,246,236,.68);
+  --band-line:rgba(255,246,236,.36);--band-line-2:rgba(255,246,236,.22);
+  --band-accent:#FFD79A;
+  --bn1:#FFD79A;--bn2:#FFF6EC;--bn3:#FFC7BD;--bn4:#C3EBB8;--bn5:#CFD9FF;
+  --squiggle-band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='12' viewBox='0 0 280 12'%3E%3Cpath d='M2 6c14-5 26 5 40 0s26-5 40 0 26 5 40 0 26-5 40 0 26 5 40 0 26-5 40 0' fill='none' stroke='%23FFE2B4' stroke-width='1.15' stroke-linecap='round' opacity='.95'/%3E%3C/svg%3E")}
+html[data-band="2"] .contact{--drift-a:#FFD79A;--drift-b:#A8BCFF}
+html[data-band="2"] .contact{background:
+  linear-gradient(180deg,#AE4411 0%,#8E3512 58%,#74290D 100%)}
+html[data-theme="dark"][data-band="2"]{--band-bg:#8C3410}
+html[data-theme="dark"][data-band="2"] .contact{background:
+  linear-gradient(180deg,#B44A14 0%,#8C3410 58%,#5F230B 100%)}
+html[data-band="2"] .sec.contact{padding-top:clamp(94px,12vw,152px);padding-bottom:clamp(78px,10vw,124px)}
+html[data-band="2"] .contact__in{gap:clamp(38px,6vw,80px)}
+html[data-band="2"] .sign{margin-top:clamp(46px,6vw,76px)}
+
+/* --- 3: ink with a painted edge --- */
+html[data-band="3"]{
+  --band-bg:#0A0E14;
+  --band-fg:#F2F4F7;--band-dim:rgba(242,244,247,.78);--band-dim-2:rgba(242,244,247,.62);
+  --band-line:rgba(242,244,247,.30);--band-line-2:rgba(242,244,247,.16);
+  --band-accent:#E9BE63;--bf1:#E0AD4E;--bf2:#FF7A45;--bf3:#FF6B66;--bf4:#4FBF63;--bf5:#7C93FF}
+html[data-band="3"] .contact{background:
+  radial-gradient(120% 90% at 88% -18%,rgba(224,173,78,.16) 0%,transparent 58%),
+  linear-gradient(180deg,#0B0F16 0%,#080B11 62%,#05070B 100%)}
+html[data-theme="dark"][data-band="3"]{--band-bg:#070A10}
+html[data-band="3"] .contact{--drift-a:#E0AD4E;--drift-b:#7C93FF}
+html[data-band="3"] .band-edge::after{content:"";position:absolute;inset-inline:0;bottom:-3px;height:8px;background-image:var(--line2);background-size:200% 100%;background-repeat:no-repeat;animation:lineDrift 26s ease-in-out infinite;
+  -webkit-mask-image:var(--brush2);mask-image:var(--brush2);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-position:center;mask-position:center}
+html[data-theme="dark"][data-band="3"] .contact{background:
+  radial-gradient(120% 90% at 88% -18%,rgba(224,173,78,.20) 0%,transparent 58%),
+  linear-gradient(180deg,#0C1017 0%,#070A10 62%,#04060A 100%)}
+html[data-band="3"] .band-edge{display:block;position:absolute;top:-15px;inset-inline:0;height:16px;pointer-events:none;background-image:none;animation:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='16' viewBox='0 0 600 16' preserveAspectRatio='none'%3E%3Cpath d='M0 16 L0 10 L18 7 L34 11 L52 5 L70 9 L88 4 L104 8 L122 3 L140 9 L158 5 L176 10 L194 6 L212 11 L230 7 L248 4 L266 9 L284 6 L302 11 L320 5 L338 9 L356 4 L374 8 L392 6 L410 11 L428 7 L446 4 L464 9 L482 5 L500 10 L518 6 L536 11 L554 7 L572 5 L590 10 L600 8 L600 16 Z' fill='%230A0E14'/%3E%3Cpath d='M0 10 L18 7 L34 11 L52 5 L70 9 L88 4 L104 8 L122 3 L140 9 L158 5 L176 10 L194 6 L212 11 L230 7 L248 4 L266 9 L284 6 L302 11 L320 5 L338 9 L356 4 L374 8 L392 6 L410 11 L428 7 L446 4 L464 9 L482 5 L500 10 L518 6 L536 11 L554 7 L572 5 L590 10 L600 8' fill='none' stroke='%23B4761F' stroke-width='1.4' opacity='.55'/%3E%3C/svg%3E") repeat-x top/600px 16px}
+html[data-theme="dark"][data-band="3"] .band-edge{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='16' viewBox='0 0 600 16' preserveAspectRatio='none'%3E%3Cpath d='M0 16 L0 10 L18 7 L34 11 L52 5 L70 9 L88 4 L104 8 L122 3 L140 9 L158 5 L176 10 L194 6 L212 11 L230 7 L248 4 L266 9 L284 6 L302 11 L320 5 L338 9 L356 4 L374 8 L392 6 L410 11 L428 7 L446 4 L464 9 L482 5 L500 10 L518 6 L536 11 L554 7 L572 5 L590 10 L600 8 L600 16 Z' fill='%23070A10'/%3E%3Cpath d='M0 10 L18 7 L34 11 L52 5 L70 9 L88 4 L104 8 L122 3 L140 9 L158 5 L176 10 L194 6 L212 11 L230 7 L248 4 L266 9 L284 6 L302 11 L320 5 L338 9 L356 4 L374 8 L392 6 L410 11 L428 7 L446 4 L464 9 L482 5 L500 10 L518 6 L536 11 L554 7 L572 5 L590 10 L600 8' fill='none' stroke='%23E0AD4E' stroke-width='1.4' opacity='.5'/%3E%3C/svg%3E")}
+html[data-band="3"] .sec.contact::before{top:36px}
+html[data-band="3"] .contact .wrap::before{content:"";position:absolute;inset-inline-end:-8%;top:-10px;width:min(58vw,420px);aspect-ratio:1;pointer-events:none;z-index:-1;opacity:.20;
+  background:
+    linear-gradient(31deg,transparent calc(50% - .5px),var(--bf2) calc(50% - .5px),var(--bf2) calc(50% + .5px),transparent calc(50% + .5px)),
+    linear-gradient(-31deg,transparent calc(50% - .5px),var(--bf1) calc(50% - .5px),var(--bf1) calc(50% + .5px),transparent calc(50% + .5px))}
 </style>
 <script>
 /* entrance bootstrap: starts before the body is parsed, so nothing later can keep it stuck */
@@ -693,6 +778,7 @@ body.entered .hero__x::after{transform-origin:100% 50%;animation:xdraw2 1.05s cu
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) enterSoon(); });
 })();
 </script>
+<script>try{var bm=/[?&]band=([123])(?:&|$)/.exec(location.search);if(bm)document.documentElement.setAttribute('data-band',bm[1]);}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#work" data-i18n="skip">Skip to content</a>
@@ -842,6 +928,7 @@ body.entered .hero__x::after{transform-origin:100% 50%;animation:xdraw2 1.05s cu
   </section>
 
   <section class="sec contact" id="contact">
+    <div class="band-edge" aria-hidden="true"></div>
     <div class="wrap contact__in">
       <div>
         <span class="mono" data-i18n="contact.eyebrow">Get in touch</span>
