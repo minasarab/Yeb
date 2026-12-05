@@ -471,9 +471,9 @@ body,.mono,#bootLine,#bootHint,.mark,.bar__nav a,.talk,.chip,.btn,.row__type,.ch
 .btn::after{content:none!important;display:none!important}
 .btn:hover::after{transform:none!important}
 .btn{justify-content:center;text-align:center;gap:0}
-.hero__cta{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:430px}
-.hero__cta .btn{width:100%}
-@media (max-width:520px){.hero__cta{max-width:none;gap:10px}}
+.hero .hero__cta{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:430px}
+.hero .hero__cta .btn{width:100%}
+@media (max-width:520px){.hero .hero__cta{max-width:none;gap:10px}}
 /* contact boxes: no arrow, label bold and centred so it fills the box */
 .cta-pair .btn{justify-content:center;text-align:center;gap:0;font-weight:700;letter-spacing:.06em}
 .cta-pair .btn::after{content:none;display:none}
@@ -568,7 +568,8 @@ body,.mono,#bootLine,#bootHint,.mark,.bar__nav a,.talk,.chip,.btn,.row__type,.ch
           <ol class="hero__set">
             <li><span class="hero__set-n mono">01</span><span data-i18n="hero.set1">WhatsApp bots</span></li>
             <li><span class="hero__set-n mono">02</span><span data-i18n="hero.set2">Telegram bots</span></li>
-            <li><span class="hero__set-n mono">03</span><span data-i18n="hero.set3">Tools</span></li>
+            <li><span class="hero__set-n mono">03</span><span data-i18n="hero.set3">Websites</span></li>
+            <li><span class="hero__set-n mono">04</span><span data-i18n="hero.set4">Tools</span></li>
           </ol>
           <p class="hero__close" data-i18n="hero.close">You bring the idea, I handle the build.</p>
         </div>
@@ -715,7 +716,7 @@ const I18N = {
  en:{
   skip:'Skip to content','nav.home':'Home','nav.about':'About','nav.skills':'Skills','nav.projects':'Projects','nav.services':'Services','nav.contact':'Contact','nav.talk':"Let's Talk",
   'hero.status':'Available for new projects','hero.hello':"HELLO, I'M SARAB",'hero.title':'I Turn Ideas Into Digital Experiences.',
-  'hero.set1':'WhatsApp bots','hero.set2':'Telegram bots','hero.set3':'Tools','hero.close':'You bring the idea, I handle the build.','hero.cta1':'Explore My Work','hero.cta2':'Contact Me',
+  'hero.set1':'WhatsApp bots','hero.set2':'Telegram bots','hero.set3':'Websites','hero.set4':'Tools','hero.close':'You bring the idea, I handle the build.','hero.cta1':'Explore My Work','hero.cta2':'Contact Me',
   'hero.loc':'Based in Egypt','hero.world':'Working Worldwide','hero.role':'Developer & Digital Creator',
   'about.title':'A Little About My Approach.','about.desc':"I'm a developer who enjoys transforming ideas into functional digital products. I focus on practical solutions, clean code, thoughtful interfaces, and continuously improving my development skills.",
   'about.intro':['Introduction','I build Telegram bots, websites and small software tools that solve real, everyday problems.'],
@@ -765,7 +766,7 @@ const I18N = {
  ar:{
   skip:'انتقل إلى المحتوى','nav.home':'الرئيسية','nav.about':'نبذة','nav.skills':'المهارات','nav.projects':'المشاريع','nav.services':'الخدمات','nav.contact':'تواصل','nav.talk':'لنتحدث',
   'hero.status':'متاح لمشاريع جديدة','hero.hello':'مرحباً، أنا SARAB','hero.title':'أحوّل الأفكار إلى تجارب رقمية.',
-  'hero.set1':'بوتات واتساب','hero.set2':'بوتات تيليجرام','hero.set3':'أدوات','hero.close':'عليك الفكرة، وأنا التنفيذ','hero.cta1':'استكشف أعمالي','hero.cta2':'تواصل معي',
+  'hero.set1':'بوتات واتساب','hero.set2':'بوتات تيليجرام','hero.set3':'مواقع','hero.set4':'أدوات','hero.close':'عليك الفكرة، وأنا التنفيذ','hero.cta1':'استكشف أعمالي','hero.cta2':'تواصل معي',
   'hero.loc':'مقيم في مصر','hero.world':'أعمل مع العالم','hero.role':'مطوّر وصانع محتوى رقمي',
   'about.title':'نبذة عن أسلوبي في العمل.','about.desc':'أنا مطوّر أستمتع بتحويل الأفكار إلى منتجات رقمية فعّالة. أركّز على الحلول العملية، والكود النظيف، والواجهات المدروسة، وأواصل تطوير مهاراتي باستمرار.',
   'about.intro':['مقدمة','أبني بوتات تيليجرام ومواقع وأدوات برمجية صغيرة تحل مشكلات حقيقية.'],
