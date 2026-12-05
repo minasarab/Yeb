@@ -467,6 +467,19 @@ body,.mono,#bootLine,#bootHint,.mark,.bar__nav a,.talk,.chip,.btn,.row__type,.ch
 .hero__set li>span:last-child{font-weight:700;font-size:1rem;letter-spacing:-.01em;line-height:1.25}
 .hero__close{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(1.05rem,2.2vw,1.4rem);line-height:1.25;letter-spacing:-.02em}
 @media (max-width:520px){.hero__set li{padding:9px 0}.hero__set li>span:last-child{font-size:.95rem}}
+/* orange, brought back in a few deliberate places */
+.hero__set-n{color:var(--accent)}
+.hero__set{border-top-color:color-mix(in srgb,var(--accent) 60%,transparent)}
+.hero__close{padding-top:14px;position:relative}
+.hero__close::before{content:"";position:absolute;top:0;inset-inline-start:0;width:36px;height:2px;background:var(--accent)}
+.talk{background:var(--accent);color:#fff}
+.talk:hover{opacity:.88}
+.contact .mono,.contact__sideh{color:var(--accent)}
+.contact__list .mono{color:color-mix(in srgb,var(--bg) 60%,transparent)}
+.contact__list a::before{color:color-mix(in srgb,var(--accent) 70%,transparent)}
+.hero__cap span:first-child{color:var(--accent)}
+.btn--solid:hover{background:var(--accent);color:#fff;opacity:1}
+.sec__head .mono{color:var(--accent)}
 /* one box system everywhere: no arrows, bold label centred, matched pairs */
 .btn::after{content:none!important;display:none!important}
 .btn:hover::after{transform:none!important}
@@ -919,28 +932,69 @@ if ('IntersectionObserver' in window) {
   });
 })();
 
-/* ---------- song ---------- */
+/* ---------- song ----------
+   Browsers only allow sound after a real tap. The track starts silently at load
+   (muted autoplay is allowed), and the first real gesture anywhere on the page
+   unmutes it mid-track. A tap on the entrance counts as that gesture. */
 (function(){
   var a = document.getElementById('song'), btn = document.getElementById('muteBtn');
   if (!a || !btn) return;
   a.volume = .55;
-  function start(){
-    a.muted = false; btn.classList.remove('muted'); btn.classList.add('on');
-    btn.setAttribute('aria-pressed','false');
-    var p = a.play(); if (p && p.catch) p.catch(function(){ btn.classList.remove('on'); });
+  var unlocked = false, unlockedAt = 0, wantSound = true;
+
+  function paint(){
+    var on = wantSound && !a.paused && !a.muted;
+    btn.classList.toggle('muted', !on);
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', on ? 'false' : 'true');
   }
-  btn.addEventListener('click', function(){
-    if (a.paused) { start(); return; }
-    a.muted = !a.muted;
-    btn.classList.toggle('muted', a.muted);
-    btn.classList.toggle('on', !a.muted);
-    btn.setAttribute('aria-pressed', a.muted ? 'true' : 'false');
+  function silentStart(){
+    a.muted = true;
+    var p = a.play();
+    if (p && p.catch) p.catch(function(){});
+    paint();
+  }
+  var GESTURES = ['pointerdown','touchstart','touchend','keydown','click'];
+  function off(){
+    GESTURES.forEach(function(e){ removeEventListener(e, gesture, { capture: true }); });
+  }
+  function unlock(){
+    if (unlocked) return;
+    wantSound = true;
+    a.muted = false;
+    var p = a.play();
+    if (p && p.then) {
+      p.then(function(){ unlocked = true; unlockedAt = Date.now(); paint(); off(); })
+       .catch(function(){ a.muted = true; paint(); });   // not a real gesture: try again on the next one
+    } else {
+      unlocked = true; unlockedAt = Date.now(); paint(); off();
+    }
+  }
+  function gesture(){ unlock(); }
+  GESTURES.forEach(function(e){
+    addEventListener(e, gesture, { capture: true, passive: true });
   });
+
+  btn.addEventListener('click', function(){
+    if (unlocked && Date.now() - unlockedAt < 600 && !a.muted && !a.paused) { paint(); return; }
+    if (!unlocked) { unlock(); return; }
+    if (a.paused) { wantSound = true; a.muted = false; var p = a.play(); if (p && p.catch) p.catch(function(){}); paint(); return; }
+    wantSound = a.muted;
+    a.muted = !a.muted;
+    paint();
+  });
+
   var eb = document.getElementById('enterBtn');
-  if (eb) eb.addEventListener('click', function(e){ e.preventDefault(); start(); document.body.classList.add('entered'); var l = document.getElementById('loader'); if (l) { l.classList.add('done'); setTimeout(function(){ l.remove(); }, 1000); } });
-  var kick = function(){ removeEventListener('pointerdown', kick, true); removeEventListener('keydown', kick, true); start(); };
-  addEventListener('pointerdown', kick, true);
-  addEventListener('keydown', kick, true);
+  if (eb) eb.addEventListener('click', function(e){
+    e.preventDefault(); unlock();
+    document.body.classList.add('entered');
+    var l = document.getElementById('loader'); if (l) { l.classList.add('done'); setTimeout(function(){ l.remove(); }, 1000); }
+  });
+
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden && !unlocked) silentStart(); });
+
+  a.preload = 'auto';
+  silentStart();
 })();
 
 /* ---------- hero video (lazy: skipped on phones, save-data and reduced motion) ---------- */
