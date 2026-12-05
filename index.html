@@ -365,7 +365,7 @@ html[dir="rtl"] #prog{transform-origin:100% 50%}
 body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");background-size:140px 140px}
 /* oversized index numbers */
 .sec__head{grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:clamp(14px,2.4vw,28px)}
-.sec__idx{font-family:var(--display);font-weight:700;font-size:clamp(2.4rem,5.2vw,4.4rem);line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.2px var(--fg);opacity:.5}
+.sec__idx{font-family:var(--display);font-weight:700;font-size:clamp(2.4rem,5.2vw,4.4rem);line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.3px var(--fg);opacity:.55;animation:strokeA 34s ease-in-out infinite}
 .sec__head .sec__sub{grid-column:2}
 /* button arrows */
 .btn::after{content:"→";display:inline-block;margin-inline-start:8px;transition:transform .28s cubic-bezier(.2,.7,.2,1)}
@@ -424,7 +424,7 @@ html[dir="rtl"] .row:hover .row__arrow{transform:translateX(-6px)}
 
 .contact__list{counter-reset:lnk;border-top:1px solid color-mix(in srgb,var(--bg) 22%,transparent)}
 .contact__list li{counter-increment:lnk}
-.contact__list a{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto 1.2em;align-items:center;gap:12px;padding:15px 2px;border-bottom:1px solid color-mix(in srgb,var(--bg) 16%,transparent);transition:background .35s ease,color .35s ease,padding-inline .35s ease}
+.contact__list a{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto 1.2em;align-items:center;gap:12px;padding:17px 2px;border-bottom:1px solid color-mix(in srgb,var(--bg) 16%,transparent);transition:background .35s ease,color .35s ease,padding-inline .35s ease}
 .contact__list a::before{content:counter(lnk,decimal-leading-zero);font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;color:color-mix(in srgb,var(--bg) 52%,transparent);transition:color .35s ease}
 .contact__list a::after{content:"\2197";font-family:var(--mono);font-size:.82rem;color:color-mix(in srgb,var(--bg) 55%,transparent);opacity:1;transition:transform .35s cubic-bezier(.2,.7,.2,1),color .35s ease}
 [dir="rtl"] .contact__list a::after{content:"\2196"}
@@ -510,6 +510,11 @@ html[data-theme="dark"]{
   -webkit-mask-position:center;mask-position:center}
 html[data-theme="dark"]{--drift-a:#E0AD4E;--drift-b:#7C93FF}
 @keyframes lineDrift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes toneA{0%,100%{color:var(--drift-a)}50%{color:var(--drift-b)}}
+@keyframes toneB{0%,100%{color:var(--drift-b)}50%{color:var(--drift-a)}}
+@keyframes tickA{0%,100%{background-color:var(--drift-a)}50%{background-color:var(--drift-b)}}
+@keyframes tickB{0%,100%{background-color:var(--drift-b)}50%{background-color:var(--drift-a)}}
+@keyframes strokeA{0%,100%{-webkit-text-stroke-color:var(--drift-a)}50%{-webkit-text-stroke-color:var(--drift-b)}}
 @keyframes spineDrift{0%{background-position:0 0}100%{background-position:0 -256px}}
 .line2,.hero__set::before,.sec__head::after,#prog,.band-edge{
   background-image:var(--line2);background-size:200% 100%;background-repeat:no-repeat;
@@ -517,6 +522,7 @@ html[data-theme="dark"]{--drift-a:#E0AD4E;--drift-b:#7C93FF}
 @media (prefers-reduced-motion:reduce){
   .hero__set::before,.sec__head::after,#prog,.band-edge,.contact::after,.spine,.hero__filament{
     animation:none!important;background-position:50% 50%!important}
+  .sec__idx,.hero__set li .hero__set-n,.hero__set li::after,.contact__list li a::before{animation:none!important}
 }
 /* the index: a spectrum hairline on top, one coloured filament per row */
 .hero__set{position:relative;border-top:0}
@@ -529,8 +535,10 @@ html[data-theme="dark"]{--drift-a:#E0AD4E;--drift-b:#7C93FF}
 .hero__set li::after{content:"";position:absolute;bottom:-1px;inset-inline-start:0;width:26px;height:1px;background:var(--row-c);opacity:.9}
 .hero__set li:nth-child(odd){--row-c:var(--drift-a)}
 .hero__set li:nth-child(even){--row-c:var(--drift-b)}
-.hero__set li:nth-child(odd) .hero__set-n{color:var(--drift-a)}
-.hero__set li:nth-child(even) .hero__set-n{color:var(--drift-b)}
+.hero__set li:nth-child(odd) .hero__set-n{color:var(--drift-a);animation:toneA 34s ease-in-out infinite}
+.hero__set li:nth-child(even) .hero__set-n{color:var(--drift-b);animation:toneB 34s ease-in-out infinite}
+.hero__set li:nth-child(odd)::after{animation:tickA 34s ease-in-out infinite}
+.hero__set li:nth-child(even)::after{animation:tickB 34s ease-in-out infinite}
 /* the closing line: a segmented brush rule instead of one flat bar */
 .hero__close::before{width:52px;background:linear-gradient(90deg,var(--drift-a) 0 30px,var(--drift-b) 30px 52px)}
 /* a thin filament that runs down the page edge of the hero */
@@ -615,7 +623,7 @@ html[data-theme="dark"]{
   position:relative;isolation:isolate;
   background:linear-gradient(180deg,var(--band-bg) 0%,var(--band-bg) 58%,var(--band-bg-2) 100%);
   color:var(--band-fg);border-top:0}
-.sec.contact{padding-top:clamp(74px,10vw,132px)}
+.sec.contact{padding-top:clamp(84px,11vw,144px);padding-bottom:clamp(64px,8vw,104px)}
 /* the gold squiggle carries into the band, at full strength */
 .sec.contact::before{display:block;top:30px;background-image:var(--squiggle-band);opacity:1}
 /* the filament keeps running through the band, full strength, and never crowds the text */
@@ -687,10 +695,8 @@ html[data-theme="dark"] .contact{--drift-a:#B4761F;--drift-b:#2C43C0}
 html[data-band]{}
 /* numbers take their own variable so a variant can re-tune them without touching the seam */
 :root{--bn1:var(--bf1);--bn2:var(--bf2);--bn3:var(--bf3);--bn4:var(--bf4);--bn5:var(--bf5)}
-.contact__list li:nth-child(1) a::before{color:var(--bn1)}
-.contact__list li:nth-child(2) a::before{color:var(--bn2)}
-.contact__list li:nth-child(3) a::before{color:var(--bn4)}
-.contact__list li:nth-child(4) a::before{color:var(--bn5)}
+.contact__list li:nth-child(odd) a::before{color:var(--drift-a);animation:toneA 34s ease-in-out infinite}
+.contact__list li:nth-child(even) a::before{color:var(--drift-b);animation:toneB 34s ease-in-out infinite}
 
 /* --- 1: indigo that stays indigo --- */
 html[data-band="1"]{
@@ -711,7 +717,6 @@ html[data-band="2"]{
   --band-fg:#FFF6EC;--band-dim:rgba(255,246,236,.84);--band-dim-2:rgba(255,246,236,.68);
   --band-line:rgba(255,246,236,.36);--band-line-2:rgba(255,246,236,.22);
   --band-accent:#FFD79A;
-  --bn1:#FFD79A;--bn2:#FFF6EC;--bn3:#FFC7BD;--bn4:#C3EBB8;--bn5:#CFD9FF;
   --squiggle-band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='12' viewBox='0 0 280 12'%3E%3Cpath d='M2 6c14-5 26 5 40 0s26-5 40 0 26 5 40 0 26-5 40 0 26 5 40 0 26-5 40 0' fill='none' stroke='%23FFE2B4' stroke-width='1.15' stroke-linecap='round' opacity='.95'/%3E%3C/svg%3E")}
 html[data-band="2"] .contact{--drift-a:#FFD79A;--drift-b:#A8BCFF}
 html[data-band="2"] .contact{background:
