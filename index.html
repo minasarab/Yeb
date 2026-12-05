@@ -396,7 +396,8 @@ html[dir="rtl"] .row:hover .row__arrow{transform:translateX(-6px)}
 }
 
 
-.ent__core{display:flex;flex-direction:column;align-items:center;gap:clamp(20px,3vw,30px)}
+.ent__core{display:flex;flex-direction:column;align-items:center;gap:clamp(24px,3.4vw,34px)}
+#loader .stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(58% 46% at 50% 42%,color-mix(in srgb,var(--drift-a) 12%,transparent),transparent 72%)}
 .ent__big span{direction:ltr;unicode-bidi:isolate}
 .ent__meta{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));text-align:center;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--fg-2);padding:0 20px}
 .ent__hint{margin-top:clamp(20px,4vw,34px)}
@@ -602,8 +603,39 @@ body.entered .hero h1::after{animation:brushIn 1.15s .3s cubic-bezier(.55,.06,.3
   -webkit-mask-position:center;mask-position:center}
 .sec__head.drawn .sec__idx::after{animation:brushIn .85s .05s cubic-bezier(.55,.06,.3,1) both}
 [dir="rtl"] .sec__head.drawn .sec__idx::after{animation-name:brushInR}
+/* ===== the doorway: the intro carries the same hand ===== */
+.ent__mark{position:relative;padding-bottom:clamp(10px,2vw,16px)}
+.ent__mark::after{content:"";position:absolute;inset-inline-start:6%;bottom:calc(-1*clamp(6px,1.6vw,12px));
+  width:90%;height:clamp(14px,3vw,20px);pointer-events:none;
+  background-image:linear-gradient(90deg,var(--drift-a) 0%,var(--drift-a) 62%,var(--drift-b) 100%);
+  background-size:200% 100%;
+  -webkit-mask-image:var(--brush3);mask-image:var(--brush3);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  -webkit-mask-position:center;mask-position:center;
+  animation:brushIn 1.3s .6s cubic-bezier(.55,.06,.3,1) both,lineDrift 26s 1.9s ease-in-out infinite}
+[dir="rtl"] .ent__mark::after{animation-name:brushInR,lineDrift}
+.ent__hint{position:relative;border-bottom:0;padding-bottom:9px}
+.ent__hint::after{content:"";position:absolute;inset-inline:0;bottom:0;height:clamp(6px,1.3vw,9px);pointer-events:none;
+  background-image:linear-gradient(90deg,var(--drift-a) 0%,var(--drift-a) 60%,var(--drift-b) 100%);
+  -webkit-mask-image:var(--brush);mask-image:var(--brush);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  -webkit-mask-position:center;mask-position:center;
+  clip-path:inset(0 100% 0 0);transition:clip-path .95s .12s cubic-bezier(.55,.06,.3,1)}
+.ent__hint.show::after{clip-path:inset(0 0 0 0)}
+[dir="rtl"] .ent__hint::after{clip-path:inset(0 0 0 100%)}
+[dir="rtl"] .ent__hint.show::after{clip-path:inset(0 0 0 0)}
+.ent__meta::before{content:"";display:inline-block;width:12px;height:8px;margin-inline-end:9px;vertical-align:-1px;
+  background:linear-gradient(90deg,var(--drift-a) 0 1.5px,transparent 1.5px 4px,var(--drift-b) 4px 5.5px,transparent 5.5px 8px,var(--drift-a) 8px 9.5px,transparent 9.5px)}
+
 @media (prefers-reduced-motion:reduce){
   .hero h1::after,.sec__head .sec__idx::after{animation:none!important;clip-path:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .ent__mark::after{animation:none!important;clip-path:none;background-position:50% 50%}
+  .ent__hint::after{transition:none!important;clip-path:none}
+  .ent__big span{animation:none!important;opacity:1;transform:none}
 }
 
 /* ================= THE LONG FILAMENT + GOLD SQUIGGLE DIVIDERS ================= */
