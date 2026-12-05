@@ -784,6 +784,8 @@ html[data-theme="dark"] .band-edge{
 @media (prefers-reduced-motion:reduce){#loader .ent__mark::after{animation:none!important;clip-path:none}}
 /* restraint: remove the faint diagonal cross behind the hero text */
 .hero__x{display:none}
+/* restraint: hero portrait gets one fine gold frame and a soft shadow instead of offset colour corners */
+.hero__figure img{border:1px solid rgba(196,146,46,.75);box-shadow:0 34px 60px -38px rgba(0,0,0,.5)}
 </style>
 <script>
 /* entrance bootstrap: starts before the body is parsed, so nothing later can keep it stuck */
