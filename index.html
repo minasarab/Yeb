@@ -819,6 +819,10 @@ html[data-theme="dark"]{--accent:#D9A94A;--accent-2:#C79A3F}
 /* process: the step numerals join the same outlined-gold family as the cards */
 .proc__n{font-family:var(--display);font-weight:700;font-size:1.45rem;line-height:1;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px var(--accent);margin-bottom:2px}
 .proc h3{margin:10px 0 8px}
+/* work: the stack reads as a quiet mono list with hairline separators, not tag boxes */
+.chips{gap:0;align-items:baseline}
+.chips b{border:0;border-radius:0;padding:0;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-2)}
+.chips b + b{border-inline-start:1px solid var(--line);padding-inline-start:.9em;margin-inline-start:.9em}
 </style>
 <script>
 /* entrance bootstrap: starts before the body is parsed, so nothing later can keep it stuck */
