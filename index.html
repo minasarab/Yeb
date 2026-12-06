@@ -802,6 +802,13 @@ html[data-theme="dark"]{--accent:#D9A94A;--accent-2:#C79A3F}
 ::selection{color:#14100A}
 /* restraint: the bar keeps one framed action; language, theme and sound become plain controls */
 #langBtn,#themeBtn,.mute{border-color:transparent;min-width:34px;padding-inline:8px}
+/* restraint: the footer opens on a finer gold hairline, with more air */
+.foot{position:relative;border-top:0;padding-top:clamp(38px,5vw,54px)}
+.foot::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 42%,transparent) 16%,color-mix(in srgb,var(--accent) 42%,transparent) 84%,transparent)}
+.foot__nav{gap:26px}
+.foot__end{gap:22px}
+.foot__end a{border-bottom:1px solid transparent;transition:border-color .3s ease,color .3s ease}
+.foot__end a:hover{border-bottom-color:var(--accent)}
 </style>
 <script>
 /* entrance bootstrap: starts before the body is parsed, so nothing later can keep it stuck */
