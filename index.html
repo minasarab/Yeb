@@ -786,6 +786,12 @@ html[data-theme="dark"] .band-edge{
 .hero__x{display:none}
 /* restraint: hero portrait gets one fine gold frame and a soft shadow instead of offset colour corners */
 .hero__figure img{border:1px solid rgba(196,146,46,.75);box-shadow:0 34px 60px -38px rgba(0,0,0,.5)}
+/* restraint: hero list numbers and ticks stay one calm gold, no colour drift */
+.hero__set li:nth-child(n){--row-c:#B8862E}
+.hero__set li:nth-child(n) .hero__set-n{color:#B8862E;animation:none}
+.hero__set li:nth-child(n)::after{animation:none}
+html[data-theme="dark"] .hero__set li:nth-child(n){--row-c:#E9BE63}
+html[data-theme="dark"] .hero__set li:nth-child(n) .hero__set-n{color:#E9BE63}
 </style>
 <script>
 /* entrance bootstrap: starts before the body is parsed, so nothing later can keep it stuck */
