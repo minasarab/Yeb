@@ -843,6 +843,8 @@ html[data-theme="dark"] ::-moz-selection{background:rgba(233,190,99,.26)}
 .meta tr:last-child th,.meta tr:last-child td{border-bottom:1px solid var(--line-2)}
 /* rhythm: every section gets the same air above and below, so the page breathes evenly */
 .sec{padding-top:clamp(64px,9vw,120px)}
+/* precise: the closing line breaks evenly instead of dropping a single word onto its own line */
+.hero__close{text-wrap:balance}
 </style>
 <script>
 /* entrance bootstrap: starts before the body is parsed, so nothing later can keep it stuck */
