@@ -800,6 +800,8 @@ html[data-theme="light"]{--accent:#9C6B14;--accent-2:#B8862E}
 html[data-theme="dark"]{--accent:#D9A94A;--accent-2:#C79A3F}
 .talk{color:#14100A}
 ::selection{color:#14100A}
+/* restraint: the bar keeps one framed action; language, theme and sound become plain controls */
+#langBtn,#themeBtn,.mute{border-color:transparent;min-width:34px;padding-inline:8px}
 </style>
 <script>
 /* entrance bootstrap: starts before the body is parsed, so nothing later can keep it stuck */
