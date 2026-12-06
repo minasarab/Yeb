@@ -812,6 +812,10 @@ html[data-theme="dark"]{--accent:#D9A94A;--accent-2:#C79A3F}
 /* restraint: the bot cards lift less and light up less on hover */
 .bot{transition:transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .55s ease}
 .bot:hover,.bot:focus-visible{transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(224,173,78,.62),0 14px 30px -26px rgba(0,0,0,.5)}
+/* hierarchy: each bot card reads name, what it does, how to reach it */
+.bot__name{font-size:clamp(1.36rem,2.35vw,1.82rem)}
+.bot__user{font-size:.76rem;letter-spacing:.02em;color:var(--band-dim);margin-top:6px}
+.bot__line{font-size:.95rem;line-height:1.6;max-width:33ch}
 </style>
 <script>
 /* entrance bootstrap: starts before the body is parsed, so nothing later can keep it stuck */
