@@ -825,6 +825,11 @@ html[data-theme="dark"]{--accent:#D9A94A;--accent-2:#C79A3F}
 .chips b + b{border-inline-start:1px solid var(--line);padding-inline-start:.9em;margin-inline-start:.9em}
 /* restraint: the band drops its faint diagonal cross too, so the filament and the squiggle are the only decoration left */
 .contact .wrap::before{display:none}
+/* detail: text selection carries the page's gold instead of the browser's default blue */
+::selection{background:rgba(184,134,46,.28);color:inherit}
+::-moz-selection{background:rgba(184,134,46,.28);color:inherit}
+html[data-theme="dark"] ::selection{background:rgba(233,190,99,.26)}
+html[data-theme="dark"] ::-moz-selection{background:rgba(233,190,99,.26)}
 </style>
 <script>
 /* entrance bootstrap: starts before the body is parsed, so nothing later can keep it stuck */
