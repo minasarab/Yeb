@@ -809,6 +809,9 @@ html[data-theme="dark"]{--accent:#D9A94A;--accent-2:#C79A3F}
 .foot__end{gap:22px}
 .foot__end a{border-bottom:1px solid transparent;transition:border-color .3s ease,color .3s ease}
 .foot__end a:hover{border-bottom-color:var(--accent)}
+/* restraint: the bot cards lift less and light up less on hover */
+.bot{transition:transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .55s ease}
+.bot:hover,.bot:focus-visible{transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(224,173,78,.62),0 14px 30px -26px rgba(0,0,0,.5)}
 </style>
 <script>
 /* entrance bootstrap: starts before the body is parsed, so nothing later can keep it stuck */
