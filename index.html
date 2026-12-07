@@ -852,6 +852,11 @@ html[data-theme="dark"] ::-moz-selection{background:rgba(233,190,99,.26)}
 .svc li::after,.proc li::after{content:"";position:absolute;top:-1px;inset-inline-end:calc(-1 * var(--rule-gap));width:var(--rule-gap);height:1px;background:var(--line);pointer-events:none}
 .svc li:nth-child(2n)::after,.proc li:last-child::after{display:none}
 @media (max-width:900px){.svc li::after{display:none}.proc li:nth-child(2n)::after{display:none}}
+/* first screen: the artwork sits on the same edge as the text and fills the space it has */
+.hero__figure{margin:0}
+@media (min-width:901px){.hero__figure{max-width:none}.hero__figure img{max-height:min(66vh,600px)}}
+@media (max-width:900px){.hero__figure{max-width:min(100%,420px)}}
+@media (max-width:560px){.hero__figure{max-width:100%}}
 </style>
 <script>
 /* entrance bootstrap: starts before the body is parsed, so nothing later can keep it stuck */
