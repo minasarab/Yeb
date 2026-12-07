@@ -867,6 +867,10 @@ html[data-theme="dark"] ::-moz-selection{background:rgba(233,190,99,.26)}
 .foot__end{width:100%;flex-wrap:wrap;row-gap:8px}
 .foot__end a{white-space:nowrap;margin-inline-start:auto}
 }
+/* projects: the card's browser bar turned pure white in dark mode */
+html[data-theme="dark"] .chrome{background:color-mix(in srgb,var(--surface) 88%,var(--fg) 12%);border-bottom:1px solid var(--line)}
+html[data-theme="dark"] .chrome__url{color:var(--fg-2)}
+html[data-theme="dark"] .chrome__dots i{background:color-mix(in srgb,var(--fg) 25%,transparent)}
 </style>
 <script>
 /* entrance bootstrap: starts before the body is parsed, so nothing later can keep it stuck */
