@@ -845,8 +845,13 @@ html[data-theme="dark"] ::-moz-selection{background:rgba(233,190,99,.26)}
 .sec{padding-top:clamp(64px,9vw,120px)}
 /* precise: the closing line breaks evenly instead of dropping a single word onto its own line */
 .hero__close{text-wrap:balance}
-/* precise: the closing line breaks evenly instead of dropping a single word onto its own line */
-.hero__close{text-wrap:balance}
+/* precise: the hairlines run across the row instead of breaking at the column gap */
+.svc{--rule-gap:clamp(24px,4vw,56px)}
+.proc{--rule-gap:clamp(16px,3vw,34px)}
+.svc li,.proc li{position:relative}
+.svc li::after,.proc li::after{content:"";position:absolute;top:-1px;inset-inline-end:calc(-1 * var(--rule-gap));width:var(--rule-gap);height:1px;background:var(--line);pointer-events:none}
+.svc li:nth-child(2n)::after,.proc li:last-child::after{display:none}
+@media (max-width:900px){.svc li::after{display:none}.proc li:nth-child(2n)::after{display:none}}
 </style>
 <script>
 /* entrance bootstrap: starts before the body is parsed, so nothing later can keep it stuck */
