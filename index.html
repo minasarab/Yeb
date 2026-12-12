@@ -875,6 +875,10 @@ html[data-theme="dark"] ::-moz-selection{background:rgba(233,190,99,.26)}
 .foot__end{width:100%;flex-wrap:wrap;row-gap:8px}
 .foot__end a{white-space:nowrap;margin-inline-start:auto}
 }
+/* phones: the footer links were a 19-22px tap, smaller than a fingertip */
+@media (max-width:900px){
+.foot__nav a,.foot__end a{display:inline-flex;align-items:center;min-height:44px;margin-block:-11px}
+}
 /* projects: the card's browser bar turned pure white in dark mode */
 html[data-theme="dark"] .chrome{background:color-mix(in srgb,var(--surface) 88%,var(--fg) 12%);border-bottom:1px solid var(--line)}
 html[data-theme="dark"] .chrome__url{color:var(--fg-2)}
