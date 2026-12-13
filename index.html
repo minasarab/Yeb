@@ -934,6 +934,17 @@ html:not([data-theme="dark"]) .svc__s{color:#BD4223}
 }
 </style>
 <script>
+/* theme bootstrap: the first paint is already in the visitor's theme, so a dark phone never lands on a white page */
+(function(){
+  var th=null;
+  try{ th=localStorage.getItem('sarab-theme'); }catch(e){}
+  if(th!=='light' && th!=='dark'){
+    th=(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+  }
+  document.documentElement.setAttribute('data-theme',th);
+  var m=document.querySelector('meta[name="theme-color"]');
+  if(m) m.setAttribute('content', th==='light' ? '#F5F6F8' : '#06080C');
+})();
 /* entrance bootstrap: starts before the body is parsed, so nothing later can keep it stuck */
 (function(){
   var done=false;
@@ -1345,13 +1356,12 @@ function applyLang(){
 }
 function applyTheme(v){
   document.documentElement.setAttribute('data-theme', v);
-  store.set('sarab-theme', v);
   var meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', v === 'light' ? '#F5F6F8' : '#06080C');
 }
 $('#langBtn').addEventListener('click', function(){ lang = lang === 'ar' ? 'en' : 'ar'; store.set('sarab-lang', lang); applyLang(); });
-$('#themeBtn').addEventListener('click', function(){ applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'); });
-applyTheme(store.get('sarab-theme', 'light'));
+$('#themeBtn').addEventListener('click', function(){ var v = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'; applyTheme(v); store.set('sarab-theme', v); });
+applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
 applyLang();
 $('#year').textContent = new Date().getFullYear();
 
