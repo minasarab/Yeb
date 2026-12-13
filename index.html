@@ -885,9 +885,51 @@ html[data-theme="dark"] .chrome__url{color:var(--fg-2)}
 html[data-theme="dark"] .chrome__dots i{background:color-mix(in srgb,var(--fg) 25%,transparent)}
 /* services: the small orange tech labels sat at 3.4:1 on the cream in light mode */
 html:not([data-theme="dark"]) .svc__s{color:#BD4223}
-/* contact: the photo opens the section, framed the way the hero and project pictures are */
-.contact__shot{grid-column:1/-1;margin:0 0 clamp(20px,3.2vw,40px);border:1px solid var(--band-line);background:color-mix(in srgb,var(--band-fg) 6%,transparent)}
+/* contact: the photo opens the section, framed the way the hero and project pictures are,
+   with one thin light of the band's gold and blue running around that frame */
+@property --shot-run{syntax:'<angle>';inherits:false;initial-value:0deg}
+.contact__shot{grid-column:1/-1;position:relative;margin:0 0 clamp(20px,3.2vw,40px);background:color-mix(in srgb,var(--band-fg) 6%,transparent)}
 .contact__shot img{display:block;width:100%;height:auto;border-radius:0}
+.contact__shot::before{
+  content:"";position:absolute;inset:3px;z-index:1;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.30);
+}
+.contact__shot::after{
+  content:"";position:absolute;inset:0;padding:3px;pointer-events:none;
+  background-color:var(--band-line);
+  background-image:conic-gradient(from var(--shot-run),
+    transparent 0deg,
+    color-mix(in srgb,var(--bf1) 45%,transparent) 24deg,
+    color-mix(in srgb,var(--bf1) 86%,#fff) 56deg,
+    color-mix(in srgb,var(--bf1) 45%,var(--bf5)) 78deg,
+    color-mix(in srgb,var(--bf5) 62%,#fff) 104deg,
+    color-mix(in srgb,var(--bf5) 35%,transparent) 132deg,
+    transparent 168deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+  animation:shotRun 9s linear infinite;
+}
+@keyframes shotRun{to{--shot-run:360deg}}
+@media (max-width:430px){.contact__shot::after{padding:2px}.contact__shot::before{inset:2px}}
+@media (prefers-reduced-motion:reduce){
+  .contact__shot::after{
+    animation:none;
+    background-image:conic-gradient(from 0deg,
+      transparent 0deg,
+      color-mix(in srgb,var(--bf1) 50%,transparent) 30deg,
+      color-mix(in srgb,var(--bf1) 86%,#fff) 62deg,
+      color-mix(in srgb,var(--bf5) 62%,#fff) 104deg,
+      color-mix(in srgb,var(--bf5) 40%,transparent) 134deg,
+      transparent 172deg,transparent 208deg,
+      color-mix(in srgb,var(--bf5) 45%,transparent) 246deg,
+      color-mix(in srgb,var(--bf5) 62%,#fff) 278deg,
+      color-mix(in srgb,var(--bf1) 86%,#fff) 320deg,
+      color-mix(in srgb,var(--bf1) 40%,transparent) 344deg,
+      transparent 360deg);
+  }
+}
 </style>
 <script>
 /* entrance bootstrap: starts before the body is parsed, so nothing later can keep it stuck */
