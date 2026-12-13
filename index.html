@@ -885,6 +885,9 @@ html[data-theme="dark"] .chrome__url{color:var(--fg-2)}
 html[data-theme="dark"] .chrome__dots i{background:color-mix(in srgb,var(--fg) 25%,transparent)}
 /* services: the small orange tech labels sat at 3.4:1 on the cream in light mode */
 html:not([data-theme="dark"]) .svc__s{color:#BD4223}
+/* contact: the photo opens the section, framed the way the hero and project pictures are */
+.contact__shot{grid-column:1/-1;margin:0 0 clamp(20px,3.2vw,40px);border:1px solid var(--band-line);background:color-mix(in srgb,var(--band-fg) 6%,transparent)}
+.contact__shot img{display:block;width:100%;height:auto;border-radius:0}
 </style>
 <script>
 /* entrance bootstrap: starts before the body is parsed, so nothing later can keep it stuck */
@@ -1115,6 +1118,9 @@ html:not([data-theme="dark"]) .svc__s{color:#BD4223}
   <section class="sec contact" id="contact">
     <div class="band-edge" aria-hidden="true"></div>
     <div class="wrap contact__in">
+      <figure class="contact__shot">
+        <img src="contact-dev-sarab.webp" alt="Dev SARAB" width="1200" height="630" loading="lazy" decoding="async">
+      </figure>
       <div>
         <span class="mono" data-i18n="contact.eyebrow">Get in touch</span>
         <h2 data-i18n="contact.title">LET'S BUILD SOMETHING WORTH SHARING.</h2>
@@ -1123,12 +1129,6 @@ html:not([data-theme="dark"]) .svc__s{color:#BD4223}
           <a class="btn btn--solid" id="ctaTelegram" href="https://t.me/s_oxn" data-i18n="contact.cta1">Contact SARAB on Telegram</a>
           <a class="btn btn--ghost" href="https://t.me/S9XNN" data-i18n="contact.cta2">Join the Official Channel</a>
         </div>
-      </div>
-      <div class="contact__side rv">
-        <p class="mono contact__sideh" data-i18n="tg.eyebrow">Find me on Telegram</p>
-        <ul class="contact__list">
-          <li><a href="https://t.me/s_oxn" target="_blank" rel="noopener"><span data-i18n="contact.l1">Personal Telegram</span><span class="mono">@s_oxn</span></a></li>
-        </ul>
       </div>
       <div class="sign" id="sign">
         <svg class="sign__mark" viewBox="0 0 150 40" aria-hidden="true" focusable="false">
@@ -1199,9 +1199,7 @@ const I18N = {
   't.channel':['Official SARAB Channel','The official channel.'],
   't.chat':['SARAB Chat','The official chat.'],
   't.tools':['Services & Tools','Telegram services and tools.'],
-  'contact.title':"LET'S BUILD SOMETHING WORTH SHARING.",'contact.sub':'Tell me what you want to build. Telegram is the fastest way to reach me.','contact.cta1':'Message me on Telegram','contact.cta2':'Join the Official Channel','contact.eyebrow':'Get in touch','projects.eyebrow':'Selected work','tg.eyebrow':'Find me on Telegram',
-  'contact.l1':'Personal Telegram',
-  'bots.title':'Some of my bots','bots.sub':'I built these and run them myself. Tap one and it opens in Telegram.','bots.open':'Open',
+  'contact.title':"LET'S BUILD SOMETHING WORTH SHARING.",'contact.sub':'Tell me what you want to build. Telegram is the fastest way to reach me.','contact.cta1':'Message me on Telegram','contact.cta2':'Join the Official Channel','contact.eyebrow':'Get in touch','projects.eyebrow':'Selected work','bots.title':'Some of my bots','bots.sub':'I built these and run them myself. Tap one and it opens in Telegram.','bots.open':'Open',
   'bots1d':'Photos into one PDF, files into a ZIP, any link into a QR, and more.',
   'bots2d':'Your own storage on Telegram: send it anything and it is saved, with a web view and an owner panel.',
   'bots3d':'Upload a Node, Python or shell file and it runs as a live bot, with logs and restarts.',
@@ -1247,9 +1245,7 @@ const I18N = {
   't.channel':['قناة SARAB الرسمية','القناة الرسمية.'],
   't.chat':['محادثة SARAB','المحادثة الرسمية.'],
   't.tools':['الخدمات والأدوات','خدمات وأدوات تيليجرام.'],
-  'contact.title':'لنبنِ معاً شيئاً يستحق المشاركة.','contact.sub':'أخبرني بما تريد بناءه. وتيليجرام أسرع طريقة للوصول إليّ.','contact.cta1':'راسلني على تيليجرام','contact.cta2':'انضم إلى القناة الرسمية','contact.eyebrow':'تواصل معي','projects.eyebrow':'أعمال مختارة','tg.eyebrow':'تجدني على تيليجرام',
-  'contact.l1':'تيليجرام الشخصي',
-  'bots.title':'بعض بوتاتي','bots.sub':'أنا اللي بنيتهم وبشغّلهم. دوس على واحد ويفتح في تيليجرام.','bots.open':'افتح',
+  'contact.title':'لنبنِ معاً شيئاً يستحق المشاركة.','contact.sub':'أخبرني بما تريد بناءه. وتيليجرام أسرع طريقة للوصول إليّ.','contact.cta1':'راسلني على تيليجرام','contact.cta2':'انضم إلى القناة الرسمية','contact.eyebrow':'تواصل معي','projects.eyebrow':'أعمال مختارة','bots.title':'بعض بوتاتي','bots.sub':'أنا اللي بنيتهم وبشغّلهم. دوس على واحد ويفتح في تيليجرام.','bots.open':'افتح',
   'bots1d':'صورك تبقى PDF واحد، وملفاتك ZIP، وأي لينك يطلع QR، وكمان حاجات تانية.',
   'bots2d':'تخزينك الخاص على تيليجرام: ابعتله أي حاجة تتسجل، ومعاه واجهة ويب ولوحة تحكم ليك.',
   'bots3d':'ارفع ملف Node أو Python أو شل ويشتغل بوت شغال، مع اللوجز وإعادة التشغيل.',
