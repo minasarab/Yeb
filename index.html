@@ -891,28 +891,30 @@ html:not([data-theme="dark"]) .svc__s{color:#BD4223}
 .contact__shot{grid-column:1/-1;position:relative;margin:0 0 clamp(20px,3.2vw,40px);background:color-mix(in srgb,var(--band-fg) 6%,transparent)}
 .contact__shot img{display:block;width:100%;height:auto;border-radius:0}
 .contact__shot::before{
-  content:"";position:absolute;inset:3px;z-index:1;pointer-events:none;
+  content:"";position:absolute;inset:2px;z-index:1;pointer-events:none;
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.30);
 }
 .contact__shot::after{
-  content:"";position:absolute;inset:0;padding:3px;pointer-events:none;
+  content:"";position:absolute;inset:0;padding:2px;pointer-events:none;
   background-color:var(--band-line);
   background-image:conic-gradient(from var(--shot-run),
     transparent 0deg,
-    color-mix(in srgb,var(--bf1) 45%,transparent) 24deg,
-    color-mix(in srgb,var(--bf1) 86%,#fff) 56deg,
-    color-mix(in srgb,var(--bf1) 45%,var(--bf5)) 78deg,
-    color-mix(in srgb,var(--bf5) 62%,#fff) 104deg,
-    color-mix(in srgb,var(--bf5) 35%,transparent) 132deg,
-    transparent 168deg,transparent 360deg);
+    color-mix(in srgb,var(--bf1) 18%,transparent) 34deg,
+    color-mix(in srgb,var(--bf1) 62%,transparent) 56deg,
+    color-mix(in srgb,var(--bf1) 58%,#fff) 74deg,
+    color-mix(in srgb,var(--bf1) 55%,var(--bf5)) 92deg,
+    color-mix(in srgb,var(--bf5) 52%,#fff) 112deg,
+    color-mix(in srgb,var(--bf5) 40%,transparent) 134deg,
+    color-mix(in srgb,var(--bf5) 12%,transparent) 158deg,
+    transparent 186deg,transparent 360deg);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   mask-composite:exclude;
-  animation:shotRun 9s linear infinite;
+  animation:shotRun 13s linear infinite;
 }
 @keyframes shotRun{to{--shot-run:360deg}}
-@media (max-width:430px){.contact__shot::after{padding:2px}.contact__shot::before{inset:2px}}
+
 @media (prefers-reduced-motion:reduce){
   .contact__shot::after{
     animation:none;
