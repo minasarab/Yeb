@@ -885,6 +885,45 @@ html[data-theme="dark"] .chrome__url{color:var(--fg-2)}
 html[data-theme="dark"] .chrome__dots i{background:color-mix(in srgb,var(--fg) 25%,transparent)}
 /* services: the small orange tech labels sat at 3.4:1 on the cream in light mode */
 html:not([data-theme="dark"]) .svc__s{color:#BD4223}
+/* hero: the photo Mina chose sits behind the headline, inside the headline block only.
+   The block takes the photo's own shape, so nothing is cropped, the white "Dev SARAB" at
+   its bottom left stays whole, and the headline is kept clear of it. */
+.hero h1{
+  --h1-bleed:clamp(10px,1.2vw,16px);
+  --h1-pad:clamp(12px,1.5vw,22px);
+  position:relative;
+  aspect-ratio:1200/660;
+  min-height:fit-content;
+  margin-inline-start:calc(-1 * var(--h1-bleed));
+  padding-block-start:var(--h1-pad);
+  padding-inline-start:var(--h1-bleed);
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(180deg,
+      color-mix(in srgb,var(--bg) 72%,transparent) 0%,
+      color-mix(in srgb,var(--bg) 68%,transparent) 62%,
+      color-mix(in srgb,var(--bg) 44%,transparent) 74%,
+      color-mix(in srgb,var(--bg) 8%,transparent) 82%,
+      color-mix(in srgb,var(--bg) 3%,transparent) 100%),
+    url("hero-dev-sarab.webp");
+  background-size:100% 100%,cover;
+  background-position:0 0,left bottom;
+  background-repeat:no-repeat;
+  border:1px solid var(--line);
+}
+.hero h1::after{inset-inline-start:var(--h1-bleed)}
+/* the Arabic headline sets in fewer lines, so its block takes a shallower shape */
+html[lang="ar"] .hero h1{aspect-ratio:1200/560}
+/* narrow screens: the headline keeps its size while the photo shrinks, so the block
+   grows taller to hold the words and still leave the branding strip clear */
+@media (max-width:430px){
+  .hero h1{aspect-ratio:1200/750}
+  html[lang="ar"] .hero h1{aspect-ratio:1200/680}
+}
+@media (max-width:370px){
+  .hero h1{aspect-ratio:1200/880}
+  html[lang="ar"] .hero h1{aspect-ratio:1200/800}
+}
 </style>
 <script>
 /* entrance bootstrap: starts before the body is parsed, so nothing later can keep it stuck */
