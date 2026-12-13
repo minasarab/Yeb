@@ -900,11 +900,11 @@ html:not([data-theme="dark"]) .svc__s{color:#BD4223}
   background-color:var(--bg);
   background-image:
     linear-gradient(180deg,
-      color-mix(in srgb,var(--bg) 72%,transparent) 0%,
-      color-mix(in srgb,var(--bg) 68%,transparent) 62%,
-      color-mix(in srgb,var(--bg) 44%,transparent) 74%,
-      color-mix(in srgb,var(--bg) 8%,transparent) 82%,
-      color-mix(in srgb,var(--bg) 3%,transparent) 100%),
+      color-mix(in srgb,var(--bg) 26%,transparent) 0%,
+      color-mix(in srgb,var(--bg) 24%,transparent) 62%,
+      color-mix(in srgb,var(--bg) 18%,transparent) 74%,
+      color-mix(in srgb,var(--bg) 3%,transparent) 82%,
+      color-mix(in srgb,var(--bg) 2%,transparent) 100%),
     url("hero-dev-sarab.webp");
   background-size:100% 100%,cover;
   background-position:0 0,left bottom;
@@ -912,6 +912,20 @@ html:not([data-theme="dark"]) .svc__s{color:#BD4223}
   border:1px solid var(--line);
 }
 .hero h1::after{inset-inline-start:var(--h1-bleed)}
+/* the photo stays sharp, so the words carry their own paper halo instead of a veil over the picture */
+.hero h1{text-shadow:0 0 16px color-mix(in srgb,var(--bg) 92%,transparent),0 0 34px color-mix(in srgb,var(--bg) 70%,transparent)}
+html[data-theme="dark"] .hero h1{text-shadow:0 0 16px color-mix(in srgb,var(--bg) 88%,transparent),0 0 34px color-mix(in srgb,var(--bg) 62%,transparent)}
+/* in the dark theme the wash darkens instead of lifting, so it is a plain overlay */
+html[data-theme="dark"] .hero h1{
+  background-image:
+    linear-gradient(180deg,
+      color-mix(in srgb,var(--bg) 58%,transparent) 0%,
+      color-mix(in srgb,var(--bg) 54%,transparent) 62%,
+      color-mix(in srgb,var(--bg) 26%,transparent) 74%,
+      color-mix(in srgb,var(--bg) 4%,transparent) 82%,
+      color-mix(in srgb,var(--bg) 2%,transparent) 100%),
+    url("hero-dev-sarab.webp");
+}
 /* the Arabic headline sets in fewer lines, so its block takes a shallower shape */
 html[lang="ar"] .hero h1{aspect-ratio:1200/560}
 /* narrow screens: the headline keeps its size while the photo shrinks, so the block
