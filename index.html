@@ -1425,7 +1425,7 @@ if ('IntersectionObserver' in window) {
     var on = wantSound && !a.paused && !a.muted;
     btn.classList.toggle('muted', !on);
     btn.classList.toggle('on', on);
-    btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
   }
   function silentStart(){
     a.muted = true;
