@@ -1274,7 +1274,7 @@ const I18N = {
   'pr1t':'Discover','pr1d':'What you need, and what it has to do.','pr2t':'Plan','pr2d':'The simplest stack that does the job.','pr3t':'Build','pr3d':'Built, tested, refined.','pr4t':'Deliver','pr4d':'Live, with room to improve.',
   'sign.meta':'SARAB \u00b7 EGYPT \u00b7 2026',
   'footer.brand':'Code With Purpose. Build With Passion.','footer.channel':'Channel','footer.rights':'All rights reserved.','footer.top':'Back to Top',
-  'toast.lang':'Language: English','toast.dark':'Dark theme','toast.light':'Light theme','toast.soon':'This link will be added soon.','langBtn':'AR','langLabel':'Switch language','themeLabel':'Toggle theme','menuLabel':'Menu'
+  'toast.lang':'Language: English','toast.dark':'Dark theme','toast.light':'Light theme','toast.soon':'This link will be added soon.','langBtn':'AR','langLabel':'Switch language','themeLabel':'Toggle theme','menuLabel':'Menu','themeToDark':'Switch to dark theme','themeToLight':'Switch to light theme','musicLabel':'Music','closeLabel':'Close',
  },
  ar:{
   skip:'انتقل إلى المحتوى','nav.home':'الرئيسية','nav.about':'نبذة','nav.skills':'المهارات','nav.projects':'المشاريع','nav.services':'الخدمات','nav.contact':'تواصل','nav.talk':'لنتحدث',
@@ -1322,7 +1322,7 @@ const I18N = {
   'pr1t':'الاكتشاف','pr1d':'ما تحتاجه، وما يجب أن يفعله.','pr2t':'التخطيط','pr2d':'أبسط تقنيات تؤدي الغرض.','pr3t':'البناء','pr3d':'تنفيذ واختبار وتحسين.','pr4t':'التسليم','pr4d':'إطلاق مباشر مع مساحة للتطوير.',
   'sign.meta':'SARAB \u00b7 مصر \u00b7 2026',
   'footer.brand':'برمجة بهدف، وبناء بشغف.','footer.channel':'القناة','footer.rights':'جميع الحقوق محفوظة.','footer.top':'العودة للأعلى',
-  'toast.lang':'اللغة: العربية','toast.dark':'الوضع الداكن','toast.light':'الوضع الفاتح','toast.soon':'سيتم إضافة هذا الرابط قريباً.','langBtn':'EN','langLabel':'تغيير اللغة','themeLabel':'تبديل السمة','menuLabel':'القائمة'
+  'toast.lang':'اللغة: العربية','toast.dark':'الوضع الداكن','toast.light':'الوضع الفاتح','toast.soon':'سيتم إضافة هذا الرابط قريباً.','langBtn':'EN','langLabel':'تغيير اللغة','themeLabel':'تبديل السمة','menuLabel':'القائمة','themeToDark':'التبديل إلى الوضع الداكن','themeToLight':'التبديل إلى الوضع الفاتح','musicLabel':'الموسيقى','closeLabel':'إغلاق',
  }
 };
 
@@ -1360,13 +1360,22 @@ function applyLang(){
     + '<tr><th>' + (lang === 'ar' ? 'التقنيات' : 'Stack') + '</th><td><span class="chips">' + proj.tech.map(function(x){ return '<b>' + x + '</b>'; }).join('') + '</span></td></tr>';
   $('#langBtn').textContent = lang === 'ar' ? 'EN' : 'AR';
   $('#langBtn').setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
+  $('#muteBtn').setAttribute('aria-label', t('musicLabel'));
+  $('#burger').setAttribute('aria-label', t('menuLabel'));
+  var sc = document.getElementById('sheetClose'); if (sc) sc.setAttribute('aria-label', t('closeLabel'));
+  syncThemeLabel();
   var title = $('#workTitle');
   document.title = (lang === 'ar' ? 'سراب · مطوّر ومصمم رقمي' : 'SARAB · Developer & Digital Creator');
+}
+function syncThemeLabel(){
+  var b = document.getElementById('themeBtn');
+  if (b) b.setAttribute('aria-label', t(document.documentElement.getAttribute('data-theme') === 'dark' ? 'themeToLight' : 'themeToDark'));
 }
 function applyTheme(v){
   document.documentElement.setAttribute('data-theme', v);
   var meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', v === 'light' ? '#F5F6F8' : '#06080C');
+  syncThemeLabel();
 }
 $('#langBtn').addEventListener('click', function(){ lang = lang === 'ar' ? 'en' : 'ar'; store.set('sarab-lang', lang); applyLang(); });
 $('#themeBtn').addEventListener('click', function(){ var v = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'; applyTheme(v); store.set('sarab-theme', v); });
