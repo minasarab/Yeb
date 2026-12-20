@@ -1402,7 +1402,7 @@ onScroll();
 var bar = $('#bar');
 addEventListener('scroll', function(){ bar.classList.toggle('stuck', scrollY > 24); }, { passive: true });
 var sheet = $('#sheet');
-function setSheet(open){ sheet.classList.toggle('open', open); sheet.setAttribute('aria-hidden', open ? 'false' : 'true'); $('#burger').setAttribute('aria-expanded', open ? 'true' : 'false'); document.documentElement.classList.toggle('sheet-open', open); if (open) { try { $('#sheetClose').focus({preventScroll:true}); } catch(e) {} } else if (sheet.contains(document.activeElement)) { try { $('#burger').focus({preventScroll:true}); } catch(e) {} } }
+function setSheet(open){ sheet.classList.toggle('open', open); sheet.setAttribute('aria-hidden', open ? 'false' : 'true'); $('#burger').setAttribute('aria-expanded', open ? 'true' : 'false'); document.documentElement.classList.toggle('sheet-open', open); if (open) { setTimeout(function(){ if (!sheet.classList.contains('open')) return; try { $('#sheetClose').focus({preventScroll:true}); } catch(e) {} }, 80); } else if (sheet.contains(document.activeElement)) { try { $('#burger').focus({preventScroll:true}); } catch(e) {} } }
 $('#burger').addEventListener('click', function(){ setSheet(!sheet.classList.contains('open')); });
 $('#sheetClose').addEventListener('click', function(){ setSheet(false); });
 $$('#sheet a').forEach(function(a){ a.addEventListener('click', function(){ setSheet(false); }); });
