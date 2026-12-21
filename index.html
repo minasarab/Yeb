@@ -965,7 +965,8 @@ html:not([data-theme="dark"]) .svc__s{color:#BD4223}
   ['pointerdown','touchstart','click','keydown','wheel','scroll'].forEach(function(e){
     addEventListener(e,function(){ enter(); },{passive:true});
   });
-  var t0 = Date.now(), MIN = 5400;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var t0 = Date.now(), MIN = reduce ? 0 : 5400;
   function enterSoon(){
     var left = MIN - (Date.now() - t0);
     setTimeout(enter, left > 0 ? left : 0);
