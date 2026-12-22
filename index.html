@@ -943,7 +943,7 @@ html:not([data-theme="dark"]) .svc__s{color:#BD4223}
   }
   document.documentElement.setAttribute('data-theme',th);
   var m=document.querySelector('meta[name="theme-color"]');
-  if(m) m.setAttribute('content', th==='light' ? '#F5F6F8' : '#06080C');
+  if(m) m.setAttribute('content', th==='light' ? '#F3F0E9' : '#0F0E0D');
 })();
 /* entrance bootstrap: starts before the body is parsed, so nothing later can keep it stuck */
 (function(){
@@ -1379,7 +1379,7 @@ function syncThemeLabel(){
 function applyTheme(v){
   document.documentElement.setAttribute('data-theme', v);
   var meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', v === 'light' ? '#F5F6F8' : '#06080C');
+  if (meta) meta.setAttribute('content', v === 'light' ? '#F3F0E9' : '#0F0E0D');
   syncThemeLabel();
 }
 $('#langBtn').addEventListener('click', function(){ lang = lang === 'ar' ? 'en' : 'ar'; store.set('sarab-lang', lang); applyLang(); });
