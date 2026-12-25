@@ -1404,6 +1404,24 @@ onScroll();
 /* ---------- bar + menu ---------- */
 var bar = $('#bar');
 addEventListener('scroll', function(){ bar.classList.toggle('stuck', scrollY > 24); }, { passive: true });
+/* which part of the page you are in, so the nav can say it */
+(function(){
+  var ids = ['home','work','services','contact'], secs = [];
+  ids.forEach(function(id){ var s = document.getElementById(id); if (s) secs.push(s); });
+  if (!secs.length) return;
+  var links = document.querySelectorAll('.bar__nav a[href^="#"], .sheet a[href^="#"]');
+  function mark(){
+    var y = scrollY + Math.round(innerHeight * 0.35), cur = secs[0].id;
+    secs.forEach(function(s){ if (s.getBoundingClientRect().top + scrollY <= y) cur = s.id; });
+    Array.prototype.forEach.call(links, function(a){
+      if (a.getAttribute('href') === '#' + cur) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  addEventListener('scroll', mark, { passive: true });
+  addEventListener('resize', mark, { passive: true });
+  mark();
+})();
 var sheet = $('#sheet');
 function setSheet(open){ sheet.classList.toggle('open', open); sheet.setAttribute('aria-hidden', open ? 'false' : 'true'); $('#burger').setAttribute('aria-expanded', open ? 'true' : 'false'); document.documentElement.classList.toggle('sheet-open', open); if (open) { setTimeout(function(){ if (!sheet.classList.contains('open')) return; try { sheet.focus({preventScroll:true}); } catch(e) {} }, 80); } else if (sheet.contains(document.activeElement)) { try { $('#burger').focus({preventScroll:true}); } catch(e) {} } }
 $('#burger').addEventListener('click', function(){ setSheet(!sheet.classList.contains('open')); });
