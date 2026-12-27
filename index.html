@@ -1425,6 +1425,7 @@ addEventListener('scroll', function(){ bar.classList.toggle('stuck', scrollY > 2
 var sheet = $('#sheet');
 function setSheet(open){ sheet.classList.toggle('open', open); sheet.setAttribute('aria-hidden', open ? 'false' : 'true'); $('#burger').setAttribute('aria-expanded', open ? 'true' : 'false'); document.documentElement.classList.toggle('sheet-open', open); if (open) { setTimeout(function(){ if (!sheet.classList.contains('open')) return; try { sheet.focus({preventScroll:true}); } catch(e) {} }, 80); } else if (sheet.contains(document.activeElement)) { try { $('#burger').focus({preventScroll:true}); } catch(e) {} } }
 $('#burger').addEventListener('click', function(){ setSheet(!sheet.classList.contains('open')); });
+  /* keep Tab inside the open menu, so the page behind cannot take the focus */addEventListener('keydown',function(e){if(e.key!=='Tab'||!sheet.classList.contains('open'))return;var f=sheet.querySelectorAll('button, a[href]');if(!f.length)return;var first=f[0],last=f[f.length-1],active=document.activeElement;if(!sheet.contains(active)){e.preventDefault();(e.shiftKey?last:first).focus();return;}if(e.shiftKey){if(active===first||active===sheet){e.preventDefault();last.focus();}}else if(active===last){e.preventDefault();first.focus();}});
 $('#sheetClose').addEventListener('click', function(){ setSheet(false); });
 $$('#sheet a').forEach(function(a){ a.addEventListener('click', function(){ setSheet(false); }); });
 addEventListener('keydown', function(e){ if (e.key === 'Escape') setSheet(false); });
