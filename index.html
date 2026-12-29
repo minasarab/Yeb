@@ -1372,7 +1372,7 @@ function applyLang(){
   var pn = document.querySelector('.bar__nav'); if (pn) pn.setAttribute('aria-label', t('navPrimary'));
   var fn = document.querySelector('.foot__nav'); if (fn) fn.setAttribute('aria-label', t('navFooter'));
   var title = $('#workTitle');
-  document.title = (lang === 'ar' ? 'سراب · مطوّر ومصمم رقمي' : 'SARAB · Developer & Digital Creator');
+  document.title = (lang === 'ar' ? 'سراب · مطوّر ومصمم رقمي' : 'SARAB · Developer & Digital Creator'); /* names and handles are not always in the page's language, so say which language each one is */(function(){var isAr=lang==='ar',ar=/[\u0600-\u06FF]/;$$('.bot__name,.bot__user,.chips b').forEach(function(el){var tx=(el.textContent||'').trim();if(!tx)return;if(ar.test(tx))el.setAttribute('lang','ar');else if(isAr)el.setAttribute('lang','en');else el.removeAttribute('lang');});})();
 }
 function syncThemeLabel(){
   var b = document.getElementById('themeBtn');
