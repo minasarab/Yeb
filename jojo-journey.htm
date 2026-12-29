@@ -117,7 +117,7 @@ $('#seal').onclick=()=>{if($('#env').classList.contains('open'))return;
   burst(W/2,H/2,80,true);setTimeout(()=>go(1),1100)};
 $('#mute').onclick=()=>{if(mus.paused){mus.muted=false;mus.play().catch(()=>{})}else mus.muted=!mus.muted;$('#mute').style.opacity=mus.muted?.4:1};
 
-const WHY=['عشان ضحكتك بتصلّح أي يوم وحش','عشان معاكي ببقى على طبيعتي','عشان قلبك أحن حاجة عرفتها','عشان كل حاجة معاكي ليها طعم','عشان إنتي <bdi>Jojo</bdi>.. ومفيش منك اتنين'];
+const WHY=['عشان ضحكتك بتصلّح أي يوم وحش','عشان معاكي ببقى على طبيعتي','عشان كل حاجة معاكي ليها طعم','عشان إنتي <bdi>Jojo</bdi>.. ومفيش منك اتنين'];
 const seen=new Set();
 WHY.forEach((w,i)=>{const b=document.createElement('button');b.textContent='♥';b.setAttribute('aria-label','سبب '+(i+1));
   b.onclick=e=>{$('#reason').innerHTML=w;b.classList.add('seen');seen.add(i);burst(e.clientX,e.clientY,24);
