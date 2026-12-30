@@ -1439,12 +1439,18 @@ if ('IntersectionObserver' in window) {
 /* ---------- song ----------
    Browsers only allow sound after a real tap. The track starts silently at load
    (muted autoplay is allowed), and the first real gesture anywhere on the page
-   unmutes it mid-track. A tap on the entrance counts as that gesture. */
+   unmutes it mid-track. A tap on the entrance counts as that gesture.
+   The track is 2.8MB, so on a connection that says it is metered or slow the
+   page does not start it at all: there the music button is the only way in. */
 (function(){
   var a = document.getElementById('song'), btn = document.getElementById('muteBtn');
   if (!a || !btn) return;
   a.volume = .55;
   var unlocked = false, unlockedAt = 0, wantSound = true;
+
+  /* the track is 2.8MB: on a metered or slow connection it never starts on its own */
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection || {};
+  var lean = conn.saveData === true || /(^|-)2g$|^3g$/.test(conn.effectiveType || '');
 
   function paint(){
     var on = wantSound && !a.paused && !a.muted;
@@ -1475,7 +1481,7 @@ if ('IntersectionObserver' in window) {
     }
   }
   function gesture(){ unlock(); }
-  GESTURES.forEach(function(e){
+  if (!lean) GESTURES.forEach(function(e){
     addEventListener(e, gesture, { capture: true, passive: true });
   });
 
@@ -1490,15 +1496,14 @@ if ('IntersectionObserver' in window) {
 
   var eb = document.getElementById('enterBtn');
   if (eb) eb.addEventListener('click', function(e){
-    e.preventDefault(); unlock();
+    e.preventDefault(); if (!lean) unlock();
     document.body.classList.add('entered');
     var l = document.getElementById('loader'); if (l) { l.classList.add('done'); setTimeout(function(){ l.remove(); }, 1000); }
   });
 
-  document.addEventListener('visibilitychange', function(){ if (!document.hidden && !unlocked) silentStart(); });
+  document.addEventListener('visibilitychange', function(){ if (!lean && !document.hidden && !unlocked) silentStart(); });
 
-  a.preload = 'auto';
-  silentStart();
+  if (!lean) { a.preload = 'auto'; silentStart(); }
 })();
 
 
